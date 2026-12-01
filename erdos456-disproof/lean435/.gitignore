@@ -1,2 +1,5 @@
-.lake/
 *.olean
+.lake/
+Flat/
+order.txt
+pulled.txt

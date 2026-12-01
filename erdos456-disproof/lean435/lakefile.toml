@@ -9,3 +9,6 @@ subDir = "entries/bombierivinogradov1965"
 
 [[lean_lib]]
 name = "Erdos456Work"
+
+[[lean_lib]]
+name = "Flat"
