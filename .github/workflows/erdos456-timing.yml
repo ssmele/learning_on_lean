@@ -1,0 +1,58 @@
+# Times the Erdős 456 (i) Left to Solve submission on the same runner type as Left to Solve's check-proof.yml,
+# using Left to Solve's own tools/check.sh and tools/lint.py from their main branch. Run by hand.
+# The file is over the 512 KiB cap, so a size exception is simulated (as in lean433-lts/scripts/check_local.sh).
+name: erdos456-timing
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ELAN_HOME: /mnt/oma/elan
+      OMA_FC: /mnt/oma/fc
+      ID: Erdos456.erdos_456.parts.i
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: erdos456-disproof/lean433-lts/submission
+      - uses: actions/checkout@v4
+        with:
+          repository: lefttosolve2/open-math-agents
+          path: oma
+          sparse-checkout: |
+            tools
+            data
+      - name: Runner
+        run: nproc; free -g; df -h /mnt
+      - name: Pinned formal-conjectures
+        run: |
+          sudo mkdir -p /mnt/oma && sudo chown "$(id -u):$(id -g)" /mnt/oma
+          C=$(python3 -I -c 'import json;print(json.load(open("oma/data/catalog.json"))["meta"]["upstreamCommit"])')
+          echo "formal-conjectures $C"
+          git init -q "$OMA_FC" && cd "$OMA_FC"
+          git remote add origin https://github.com/google-deepmind/formal-conjectures
+          git fetch -q --depth 1 origin "$C" && git checkout -q FETCH_HEAD
+      - name: Lean toolchain and Mathlib cache
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain none
+          echo "$ELAN_HOME/bin" >> "$GITHUB_PATH"
+          cd "$OMA_FC" && "$ELAN_HOME/bin/lake" exe cache get
+      # Left to Solve's cache already holds the built formal-conjectures modules, so build the problem module here,
+      # outside the timed step.
+      - name: Build the problem module
+        run: cd "$OMA_FC" && lake build 'FormalConjectures.ErdosProblems.«456»'
+      - name: Lint
+        run: |
+          mkdir -p oma/proofs
+          cp "erdos456-disproof/lean433-lts/submission/$ID.lean" oma/proofs/
+          echo "$ID 2048   # simulated size exception" >> oma/tools/large_proofs.txt
+          cd oma && python3 -I tools/lint.py "proofs/$ID.lean" data/catalog.json
+      - name: Compile and audit axioms (timed)
+        run: |
+          cd oma
+          /usr/bin/time -f 'compile: wall %es, cpu %Us, max rss %MKB' tools/check.sh "proofs/$ID.lean" verdict.json || true
+          python3 -I -c 'import json; d=json.load(open("verdict.json")); print("verdict:", d["verdict"], "-", d["reason"])'
+          python3 -I -c 'import json,sys; sys.exit(0 if json.load(open("verdict.json")).get("verdict") == "accepted" else 1)'

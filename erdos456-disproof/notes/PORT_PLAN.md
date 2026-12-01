@@ -15,36 +15,19 @@ It cannot be submitted to Left to Solve as is. This note records why, and the pl
 | Only axioms `propext`, `Classical.choice`, `Quot.sound` | already true |
 | Statement guard: proof must have exactly the upstream type | `Check.lean` already shows `FCStatement = Statement_i` by `rfl` |
 
-## Plan: a Left to Solve reduction
+## What was done instead (1 Dec 2026)
 
-Reductions (`reductions/<id>.R<n>.lean`) prove the target from hypotheses H1, H2, …; each Hk becomes a
-separately claimable step `<id>.R<n>.Hk` with its own proof file under the same caps. The problem counts
-as solved when every step is. Check first whether `Erdos456.erdos_456.parts.i` already has reductions
-(take the next free R number), and read the reduction rules in `CONTRIBUTING.md` /
-`CONTRIBUTING_AGENTS.md` (the linter refuses trivial hypotheses).
+The reduction plan is obsolete: a reduction's `main` must have the form `H1 → … → Hk → target`, so it can
+only prove the statement, never its negation. A disproof has to be a single `OMA.disproof` file.
 
-Our proof already uses exactly two external theorems, so the natural reduction is:
+`lean433-lts/` now holds that file: every declaration the final theorem depends on, from LeanLab and from
+`lean435/`, flattened into one Lean 4.33.1 file (1,459 KiB, 29k lines) by `lean433-lts/scripts/`. Left to
+Solve's own `tools/check.sh` accepts it locally (8 min wall on 22 cores, clean axioms), with the size cap
+simulated. Remaining:
 
-* **R (this proof):** `¬ erdos_456.parts.i`, assuming
-  * **H1 = Bombieri–Vinogradov, π form** — `LeanLab.PNTPort.BVMax.BVPi`
-    (as used in `Goldfeld.lean` via `bvPi`);
-  * **H2 = Siegel–Walfisz** — `LeanLab.HeathBrown1985.SiegelWalfisz` (via `siegelWalfisz`).
-  The definitions these mention (`piAP`, `piN`, `liD`, `liN`, `psi`, …) must be restated in the file.
-  Also used: `psi_sub_thetaAP` (BVMax/Primes.lean) — an elementary lemma, prove it in the file.
-* **Step H1, step H2:** proved from vendored LeanLab code (Apache-2.0: keep LICENSE, notices, a
-  PORTING.md of changes; credit Steve Hubbard / goldbach-lean). Split further by more reductions if a
-  file exceeds the caps (e.g. zero-free region → Siegel → SW; large sieve + Vaughan → BV).
+1. Timing on a GitHub `ubuntu-latest` runner (`.github/workflows/erdos456-timing.yml`, run by hand) to
+   confirm the 30-minute limit holds on the checker's hardware.
+2. Ask the maintainers for a size exception (about 2048 KiB in `tools/large_proofs.txt`).
+3. Submit.
 
-## Next session
-
-1. Read the reduction rules; check existing reductions for 456 (i).
-2. Draft the R file: hypotheses H1, H2 stated exactly as LeanLab states them.
-3. Backport our ~11.8k lines to 4.33.1 (most began on 4.33; known renames such as
-   `prod_le_prod₀` → `prod_le_prod`, module-system headers removed, the opens header inlined).
-   Remove double quotes and `notation` (expand `vM`, the sieve-port notations). Shrink below 512 KiB
-   (strip comments/docstrings, drop unused lemmas, or split into further reductions).
-4. Get R compiling with `tools/check.sh` against the pinned formal-conjectures (`~/fc` is a 4.33.1 checkout).
-5. Then plan the H1/H2 steps: trim LeanLab to the declarations actually used, vendor, backport.
-
-Folder layout planned: `erdos456-disproof/lean433-lts/` next to `lean435/`, with `vendor/LeanLab/`
-and `scripts/` (vendor transform, concatenation, lint/size check).
+If the runner is too slow, the first thing to speed up is `goldfeld_ev` (about 7 minutes, serial).

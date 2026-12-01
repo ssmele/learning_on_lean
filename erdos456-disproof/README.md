@@ -41,7 +41,8 @@ statement is the formal-conjectures one, written with fully qualified names.
   and, per that repository, not reviewed by a human expert. The zero-free region and the
   strong prime number theorem there are ported from PrimeNumberTheoremAnd (Apache-2.0).
 * **Lean version.** Lean 4.35.0-rc3 with the matching Mathlib. The Left to Solve checker
-  pins Lean 4.33 and cannot import goldbach-lean, so this cannot be submitted there as is.
+  pins Lean 4.33 and cannot import goldbach-lean; `lean433-lts/` holds a single-file Lean 4.33.1
+  version for it (see its README).
 * **Ineffective.** The constants are astronomically large (factors like `e^5832`), and
   Siegel–Walfisz is ineffective. This proves positive density, not a usable bound.
 * All Lean code in this folder was written by an AI agent (Claude), directed by the
@@ -49,8 +50,8 @@ statement is the formal-conjectures one, written with fully qualified names.
 
 ## Build
 
-The Lean project is in `lean435/` (Lean 4.35.0-rc3, the reference proof). A Lean 4.33
-port for Left to Solve would go in a sibling folder `lean433-lts/`.
+The Lean project is in `lean435/` (Lean 4.35.0-rc3, the reference proof). The Lean 4.33.1
+single-file port for Left to Solve is in `lean433-lts/`.
 
 ```
 cd lean435
