@@ -62,6 +62,83 @@ REGEX_PATCHES = [
 ]
 
 
+# Lean/Mathlib 4.35 -> 4.33 renames, applied to every module for --target 433: (pattern, replacement).
+RENAMES_433 = [
+    (r"(?<![\w.])ite_eq_right\b(?!_)", "if_neg"),
+    (r"(?<![\w.])ite_eq_left\b(?!_)", "if_pos"),
+    (r"(?<![\w.])dite_eq_left\b(?!_)", "dif_pos"),
+    (r"(?<![\w.])dite_eq_right\b(?!_)", "dif_neg"),
+    (r"\bprod_le_prod₀", "prod_le_prod"),
+    # 4.33's WithTop.mul_lt_top leaves goals over WithTop ℝ≥0 that the ENNReal rewrites below do not match.
+    (r"\bWithTop\.mul_lt_top\b", "ENNReal.mul_lt_top"),
+    (r"\bWithTop\.lt_top_iff_ne_top\b", "lt_top_iff_ne_top"),
+    # 4.35 states logDeriv_mul/div/prod for f * g, f / g, ∏ f (4.33 has only the pointwise forms, now logDeriv_fun_*).
+    (r"\blogDeriv_mul\b", "logDeriv_mul_pi"),
+    (r"\blogDeriv_div\b", "logDeriv_div_pi"),
+    (r"\blogDeriv_prod\b", "logDeriv_prod_pi"),
+    (r"\blogDeriv_fun_prod\b", "logDeriv_prod"),
+    (r"\blogDeriv_fun_mul\b", "logDeriv_mul"),
+    (r"\blogDeriv_fun_div\b", "logDeriv_div"),
+]
+# Module-specific 4.33 fixes on the generated text: (module, old, new).
+COMPAT_433 = """section
+variable {𝕜 𝕜' : Type*} [NontriviallyNormedField 𝕜] [NontriviallyNormedField 𝕜'] [NormedAlgebra 𝕜 𝕜']
+
+theorem logDeriv_mul_pi {f g : 𝕜 → 𝕜'} (x : 𝕜) (hf : f x ≠ 0) (hg : g x ≠ 0)
+    (hdf : DifferentiableAt 𝕜 f x) (hdg : DifferentiableAt 𝕜 g x) :
+    logDeriv (f * g) x = logDeriv f x + logDeriv g x :=
+  logDeriv_mul x hf hg hdf hdg
+
+theorem logDeriv_div_pi {f g : 𝕜 → 𝕜'} (x : 𝕜) (hf : f x ≠ 0) (hg : g x ≠ 0)
+    (hdf : DifferentiableAt 𝕜 f x) (hdg : DifferentiableAt 𝕜 g x) :
+    logDeriv (f / g) x = logDeriv f x - logDeriv g x :=
+  logDeriv_div x hf hg hdf hdg
+
+theorem logDeriv_prod_pi {ι : Type*} {s : Finset ι} {f : ι → 𝕜 → 𝕜'} {x : 𝕜}
+    (hf : ∀ i ∈ s, f i x ≠ 0) (hd : ∀ i ∈ s, DifferentiableAt 𝕜 (f i) x) :
+    logDeriv (∏ i ∈ s, f i) x = ∑ i ∈ s, logDeriv (f i) x := by
+  rw [Finset.prod_fn]
+  exact logDeriv_prod hf hd
+end"""
+
+DROP_433 = [("Erdos456Work.Sieve", "Erdos456.p"), ("Erdos456Work.Sieve", "Erdos456.m")]
+BASE_IMPORT = {"435": "import Mathlib\n", "433": "import FormalConjectures.ErdosProblems.«456»\n"}
+
+PATCHES_433 = [
+    ("LeanLab.PNTPort.DirichletZF.SiegelG",
+     "      convert this using 1\n      · funext x; simp\n      · push_cast; ring\n",
+     "      convert this using 1 <;> first | rfl | (funext x; simp) | (push_cast; ring)\n"),
+    ("LeanLab.PNTPort.StrongPNT.StrongPNT", "      · convert h_eq.self_of_nhds using 1\n",
+     "      · convert h_eq.self_of_nhds using 1\n        try rfl\n"),
+    ("LeanLab.PNTPort.DirichletZF.ZeroFreeReal",
+     "  convert h2 using 1\n  · rfl\n  · show _ = -((p : ℂ) ^ (-s) * Complex.log p * -1); ring",
+     "  convert h2 using 1 <;> first | rfl | (show _ = -((p : ℂ) ^ (-s) * Complex.log p * -1); ring)"),
+    ("LeanLab.PNTPort.PsiChi.SmoothedDirichlet", "  convert h using 1\n  dsimp [SmoothedSum, VerticalIntegral', VerticalIntegral]",
+     "  convert h using 1\n  case e'_3 => simp only [Pi.mul_apply]\n  dsimp [SmoothedSum, VerticalIntegral', VerticalIntegral]"),
+    ("LeanLab.PNTPort.BV.Hyperbolic", "        ext t; rw [Finset.sum_apply]\n",
+     "        all_goals first | rfl | (ext t; rw [Finset.sum_apply])\n"),
+    # 4.35's prod_le_prod₀ resolved to the ordered-monoid lemma here (one hypothesis, on ℕ).
+    ("LeanLab.PNTPort.BV.Helpers", "Finset.prod_le_prod fun p hp", "Finset.prod_le_prod' fun p hp"),
+    # convert leaves an extra instance goal (instPreorder.toLE = instLE) on 4.33.
+    ("LeanLab.PNTPort.LargeSieve.Basic", "    convert h using 2\n    simp only [ht]\n    push_cast\n    ring\n",
+     "    convert h using 2 <;> (try rfl) <;> (try simp only [ht]) <;> push_cast <;> ring\n"),
+    ("LeanLab.PNTPort.StrongPNT.MellinCalculus",
+     "  convert (hasMellin_one_Ioc h).right\n  congr\n",
+     "  convert (hasMellin_one_Ioc h).right\n  congr\n  simp [Set.indicator_apply]\n"),
+]
+
+
+def port433(mod, body):
+    for pat, rep in RENAMES_433:
+        body = re.sub(pat, rep, body)
+    for m, old, new in PATCHES_433:
+        if m == mod:
+            if body.count(old) != 1:
+                sys.exit(f"4.33 patch for {mod} does not apply: {old[:60]}")
+            body = body.replace(old, new)
+    return body
+
+
 def patched(mod, src):
     for m, pat, rep in REGEX_PATCHES:
         if m == mod:
@@ -195,7 +272,37 @@ def notation_of(line):
     return (m.group(1), m.group(2)) if m else None
 
 
+def expand_arrow(text):
+    """Mathlib's scoped `↗f` (LSeries.notation): fun n : ℕ ↦ (f n : ℂ), f an identifier or a parenthesised term."""
+    out, i = [], 0
+    while True:
+        j = text.find("↗", i)
+        if j < 0:
+            out.append(text[i:]); break
+        out.append(text[i:j])
+        k = j + 1
+        while k < len(text) and text[k] == " ":
+            k += 1
+        if k < len(text) and text[k] == "(":
+            depth, e = 0, k
+            while e < len(text):
+                depth += {"(": 1, ")": -1}.get(text[e], 0)
+                e += 1
+                if depth == 0:
+                    break
+        else:
+            m = re.match(rf"[{IDENT}.]+", text[k:])
+            e = k + (m.end() if m else 0)
+        arg = text[k:e]
+        out.append(f"(fun oma_n : ℕ ↦ ({arg} oma_n : ℂ))")
+        i = e
+    return "".join(out)
+
+
 def apply_notations(text, nots):
+    if any(tok == "↗" for tok, _ in nots):
+        text = expand_arrow(text)
+        nots = [(t, e) for t, e in nots if t != "↗"]
     for tok, exp in sorted(nots, key=lambda x: -len(x[0])):
         rep = exp if re.fullmatch(r"[\w.']+", exp) else f"({exp})"
         pat = rf"(?<![{IDENT}.]){re.escape(tok)}(?![{IDENT}])(?!\.[{IDENT}])"
@@ -318,6 +425,11 @@ def transform(mod, lines, chunks, kept, target, uid):
             else:
                 warnings.append(f"{mod}: dropped `{stripped[:80]}`")
             continue
+        if w == "open" and "LSeries.notation" in text and not re.search(r"\bin\s*$", text.split("\n")[0]):
+            cur()[2].extend([("↗", "↗"), ("L", "LSeries"), ("δ", "LSeries.delta")])
+            text = re.sub(r"\s*\bLSeries\.notation\b", "", text)
+            if re.fullmatch(r"\s*open\s+scoped\s*", text):
+                continue
         if w in ("macro", "syntax", "elab", "elab_rules", "macro_rules", "infix", "infixl", "infixr", "prefix",
                  "postfix", "initialize", "run_cmd"):
             warnings.append(f"{mod}: dropped `{w}` command at line {s + 1}")
@@ -456,21 +568,37 @@ def main():
                     pulled.append(f"{m2}:{s2 + 1} {tok}  <- {m}:{s + 1}")
     print(f"textual closure kept {extra} extra declarations")
     open(os.path.join(a.out, "pulled.txt"), "w").write("\n".join(pulled) + "\n")
+    if a.target == "433":
+        # The submission imports the formal-conjectures problem file, which already defines these (verbatim copies).
+        for mod, full in DROP_433:
+            lines, chunks = parsed[mod]
+            for (s0, e0, w0, nm0) in chunks:
+                if nm0 and ((NS[(id(lines), s0)] + "." + nm0).lstrip(".") == full):
+                    kept[mod].discard(s0)
     emitted = [m for m in order if kept[m]]
+    if a.target == "433":
+        cdst = os.path.join(a.out, "Flat", "Compat433.lean")
+        os.makedirs(os.path.dirname(cdst), exist_ok=True)
+        ctext = BASE_IMPORT["433"] + "\n" + COMPAT_433 + "\n"
+        if not os.path.exists(cdst) or open(cdst).read() != ctext:
+            open(cdst, "w").write(ctext)
     uid = [0]
     total = 0
     for m in emitted:
         lines, chunks = parsed[m]
         body = patched_output(m, transform(m, lines, chunks, kept[m], a.target, uid))
+        if a.target == "433":
+            body = port433(m, body)
         dst = os.path.join(a.out, "Flat", m.replace(".", "/") + ".lean")
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        head = "import Mathlib\n" + "".join(f"import Flat.{d}\n" for d in emitted if d != m and d in reach[m])
+        head = BASE_IMPORT[a.target] + ("import Flat.Compat433\n" if a.target == "433" else "") + \
+            "".join(f"import Flat.{d}\n" for d in emitted if d != m and d in reach[m])
         text = head + "\nsection\n\n" + body + "\n\nend\n"
         total += len(("section\n\n" + body + "\n\nend\n").encode())
         old = open(dst).read() if os.path.exists(dst) else None
         if old != text:
             open(dst, "w").write(text)
-    open(os.path.join(a.out, "order.txt"), "w").write("\n".join(emitted) + "\n")
+    open(os.path.join(a.out, "order.txt"), "w").write("\n".join((["Compat433"] if a.target == "433" else []) + emitted) + "\n")
     print(f"{len(emitted)} of {len(order)} modules, flattened body {total / 1024:.0f} KiB")
     for w in warnings:
         print("WARN", w)

@@ -1,0 +1,11 @@
+This folder contains code adapted from goldbach-lean
+(https://github.com/sthubbar/goldbach-lean, entry bombierivinogradov1965, commit
+05fe86a4649a4bb2728244a8805ec6bbc822d250), licensed under the Apache License 2.0 (LICENSE-Apache-2.0.txt).
+Its strong prime number theorem files are in turn ported from PrimeNumberTheoremAnd
+(https://github.com/AlexKontorovich/PrimeNumberTheoremAnd, Apache License 2.0).
+
+Changes made here (by scripts/flatten.py, reproducibly): comments removed; declarations not needed
+for the Erdős 456 (i) disproof removed; module-system syntax, `notation` and attributes not accepted
+by Left to Solve removed or expanded; the source fixes listed in scripts/flatten.py (PATCHES,
+REGEX_PATCHES) applied; and a port from Lean/Mathlib 4.35 to 4.33.1 (RENAMES_433, PATCHES_433,
+COMPAT_433). See the original repositories for the documented sources.
