@@ -22,9 +22,9 @@ checker-accepted, so no porting.
 | 2 | Lemma 3.1, Erdős translates: (r+1)(n−r) ≤ a_n + Σ_{i≤r} a_i | Korsky | done |
 | 3 | Lemma 3.2: FS₀(X) misses a residue mod q ⇒ some d>1, d∣q divides all but ≤ d−2 terms | Korsky | done |
 | 4 | Prop 3.3 (quadratic growth; n = d + d·⌊d/16K⌋, since n = d² fails for C = a_{4n}): largest D with r(d) ≤ d; FS₀(C/D) hits every residue mod every q | Korsky | done |
-| 5 | Best approximations from Dirichlet: q‖Qθ‖ + Q‖qθ‖ ≥ 1, record minima | new | todo |
-| 6 | Lemma 3.4 + Prop 3.5 (F=1): gaps O(n), θ irrational ⇒ Σ‖cθ‖ = ∞ | Korsky | todo |
-| 7 | Bergelson–Simmons Claims 2.13/2.14: closed correction group from irrational divergence + residue coverage (replaces `exists_closed_torus_correction_group`) | new, uses base `tailLimit` lemmas | todo |
+| 5 | Record minima: (h + h')‖hθ‖ > 1 for consecutive records (two-term sign argument, no continued fractions); Σψ diverges | new | done |
+| 6 | Prop 3.5 (F=1) via Price's Lemma 3.1: ‖x_nθ‖+‖x_{n+1}θ‖ ≥ ψ(K(n+1)) | Price/Korsky | done |
+| 7 | Bergelson–Simmons Claims 2.13/2.14: closed correction group from irrational divergence + residue coverage (replaces `exists_closed_torus_correction_group`) | new, uses base `tailLimit` lemmas | done |
 | 8 | §4.1 partition: C = {a_{4n}}, groups of D(D−1)+1, averages into B₁,B₂,B₃ with Δ < ∞, reserve u | Korsky | todo |
 | 9 | Assembly via `conditional_piecewise_bohr_completeness` and BFW; contradiction with sum-freeness | base + new | todo |
 | 10 | Flatten, trim unused base declarations, check with `tools/check.sh` | pipeline from 456 | todo |
