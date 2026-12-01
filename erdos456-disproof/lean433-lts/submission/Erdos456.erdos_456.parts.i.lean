@@ -3,6 +3,8 @@ import FormalConjectures.ErdosProblems.«456»
 
 /-!
 Erdős Problem 456 (i) is false: `m_n = p_n` on a set of positive lower density.
+The argument is David Turturean's (https://www.erdosproblems.com/forum/thread/456/proof-claims,
+manuscript https://www.overleaf.com/read/hqwctkrwwkgx#334083, https://github.com/davidturturean/erdos-456).
 Source: https://github.com/ssmele/learning_on_lean (erdos456-disproof). Written by an AI agent (Claude).
 Bombieri–Vinogradov, Siegel–Walfisz and their prerequisites are adapted from goldbach-lean
 (https://github.com/sthubbar/goldbach-lean, entry bombierivinogradov1965, Apache-2.0), whose strong prime number

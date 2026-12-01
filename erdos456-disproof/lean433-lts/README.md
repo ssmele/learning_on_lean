@@ -29,6 +29,8 @@ python3 scripts/flatten.py --deps scripts/deps435.tsv --leanlab <goldbach-lean>/
 python3 scripts/concat.py --src . --out submission/Erdos456.erdos_456.parts.i.lean --header fc
 ```
 
+The argument is David Turturean's (manuscript: https://www.overleaf.com/read/hqwctkrwwkgx#334083,
+his Lean repository with literature results assumed: https://github.com/davidturturean/erdos-456).
 Bombieri–Vinogradov, Siegel–Walfisz and their prerequisites come from goldbach-lean
 (https://github.com/sthubbar/goldbach-lean, Apache-2.0), whose strong-PNT files are ported from
 PrimeNumberTheoremAnd (Apache-2.0); see the header of the submission file.

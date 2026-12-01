@@ -9,6 +9,17 @@ positive lower density. Precisely, there is `c > 0` with
 
     #{n < X : m_n = p_n} ≥ c · X    for all large X.
 
+**Credit.** The mathematical argument is David Turturean's. He announced the result on the
+erdosproblems.com forum, in [a comment on the problem's thread](https://www.erdosproblems.com/forum/thread/456)
+and in [a proof claim](https://www.erdosproblems.com/forum/thread/456/proof-claims), with a
+[manuscript](https://www.overleaf.com/read/hqwctkrwwkgx#334083). His own Lean formalization,
+[davidturturean/erdos-456](https://github.com/davidturturean/erdos-456), states ten background results from
+the literature (Bombieri–Vinogradov, Siegel–Walfisz, Brun–Titchmarsh, Fan–Pomerance and others) as
+assumptions. This project follows his argument and proves everything in Lean from Mathlib, with no assumed
+results; Bombieri–Vinogradov and Siegel–Walfisz come from goldbach-lean (see below). Some steps take
+different routes from the manuscript, for example the tightness bound `Phi_tight` in place of the
+Fan–Pomerance transfer.
+
 The final theorem refutes the formal-conjectures statement of
 `Erdos456.erdos_456.parts.i`:
 
@@ -65,6 +76,8 @@ A clean build from scratch takes about 12 minutes on 8 cores.
 seconds to a minute each. The first build also compiles goldbach-lean's `LeanLab`.
 
 ## The argument
+
+The outline follows Turturean's manuscript.
 
 1. **Density reduction** (`disproof_of_density`). A set of `n` with `m_n = p_n` and
    positive upper density refutes the statement.
