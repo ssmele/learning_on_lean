@@ -1,0 +1,11 @@
+name = "Erdos456"
+defaultTargets = ["Erdos456Work"]
+
+[[require]]
+name = "GoldbachLeanBombieriVinogradov1965"
+git = "https://github.com/sthubbar/goldbach-lean"
+rev = "05fe86a4649a4bb2728244a8805ec6bbc822d250"
+subDir = "entries/bombierivinogradov1965"
+
+[[lean_lib]]
+name = "Erdos456Work"
