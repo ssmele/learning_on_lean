@@ -60,7 +60,7 @@ lake build Erdos456Work.Check
 
 A clean build from scratch takes about 12 minutes on 8 cores.
 
-`Sieve` takes about a minute, `Goldfeld` about 6 minutes, and the `Final*` modules
+`Sieve` takes about a minute, `Goldfeld` about 6 minutes, and the remaining modules
 seconds to a minute each. The first build also compiles goldbach-lean's `LeanLab`.
 
 ## The argument
@@ -93,8 +93,21 @@ seconds to a minute each. The first build also compiles goldbach-lean's `LeanLab
 |---|---|
 | `lean435/Erdos456Work/Sieve.lean` | `p`, `m`; Selberg sieve port; 2-form, 3-form and (x, cx+1) sieves; Mertens, Chernoff and Rankin bounds; D1 recursion; D; E |
 | `lean435/Erdos456Work/Goldfeld.lean` | Brun–Titchmarsh-lite; Goldfeld lower bound `goldfeld_ev` |
-| `lean435/Erdos456Work/Final.lean` | statement, density reduction, per-n criterion, AP-mean lemma, auxiliary sums |
-| `lean435/Erdos456Work/Final2–Final14.lean` | good set, deletions E/I/W, parameter choices, `main_density`, `erdos_456_parts_i_false` |
-| `lean435/Erdos456Work/Check.lean` | fully qualified statement and the final theorem |
+| `…/Reduction.lean` | statement, density reduction, m ≤ p, first-prime lemma, per-n criterion, AP-mean lemma, auxiliary sums |
+| `…/GoodSet.lean` | the good set (population minus deletions) and the counting inequality |
+| `…/EarlierPrime.lean` | deletion of n with an earlier prime in + 1 |
+| `…/Irregular.lean` | deletion of n whose cofactor s is irregular (Φ(s) or U(s) too large) |
+| `…/WitnessInner.lean` | witness deletion: the inner sum over b, using the AP-mean lemma |
+| `…/WitnessTuples.lean` | witness deletion: injection into tuples (s, g, u, P), Φ reindexing |
+| `…/WitnessTotal.lean` | witness deletion: total over b ≤ B |
+| `…/DeletionTotals.lean` | the earlier-prime and irregular deletions summed over b |
+| `…/Population.lean` | the population sum and facts about the sieve level W |
+| `…/AlgebraHelpers.lean` | real-number inequalities used in the final count |
+| `…/Remainders.lean` | bounds on the sieve remainder terms |
+| `…/APError.lean` | the AP-mean error term |
+| `…/DensityAt.lean` | `density_at`: the count at a single X |
+| `…/MainTheorem.lean` | `main_density` and `erdos_456_parts_i_false` |
+| `…/Check.lean` | fully qualified statement and the final theorem |
 
-The `Final2–Final14` split exists only to keep incremental compiles fast.
+The modules form one import chain in the order listed above, so an edit recompiles only that
+file and the ones after it.

@@ -1,4 +1,4 @@
-import Erdos456Work.Final8
+import Erdos456Work.DeletionTotals
 
 /-! Opens that were in scope at the end of `Erdos456Work.Sieve` (from the ported sieve sections). -/
 noncomputable section

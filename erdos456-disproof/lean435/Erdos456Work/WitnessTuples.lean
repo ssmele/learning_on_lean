@@ -1,4 +1,4 @@
-import Erdos456Work.Final5
+import Erdos456Work.WitnessInner
 
 /-! Opens that were in scope at the end of `Erdos456Work.Sieve` (from the ported sieve sections). -/
 noncomputable section

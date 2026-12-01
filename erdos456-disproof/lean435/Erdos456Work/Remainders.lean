@@ -1,4 +1,4 @@
-import Erdos456Work.Final10
+import Erdos456Work.AlgebraHelpers
 
 /-! Opens that were in scope at the end of `Erdos456Work.Sieve` (from the ported sieve sections). -/
 noncomputable section
