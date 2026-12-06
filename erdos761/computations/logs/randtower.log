@@ -1,0 +1,11 @@
+RAND M_3^3(C5) n=148 m=879 chi=6: 0/3 random orientations not 2-dicolourable (12s)
+RAND M_3^4(C5) n=445 m=4543 chi=7: 3/3 random orientations not 2-dicolourable (339s)
+RAND M_4^3(C5) n=341 m=2192 chi=6: 0/3 random orientations not 2-dicolourable (293s)
+Traceback (most recent call last):
+  File "randtower.py", line 14, in <module>
+    if d.two_dicolour(n,arcs,2) is None: hits+=1
+  File "dicol.py", line 32, in two_dicolour
+    return [int(m[f'c{v}']) for v in range(n)]
+  File "dicol.py", line 32, in <listcomp>
+    return [int(m[f'c{v}']) for v in range(n)]
+KeyError: 'c0'

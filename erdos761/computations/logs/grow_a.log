@@ -1,0 +1,2 @@
+GROW r=[3, 4, 5] n=326 m=2099 chi=6: 0/6 random orientations need 3 colours (19s)
+GROW r=[3, 4, 5, 6] n=1957 m=23415 chi=7: 3/3 random orientations need 3 colours (73s)
