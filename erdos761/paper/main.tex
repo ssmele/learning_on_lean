@@ -27,10 +27,9 @@
 
 \title{Shift graphs have unbounded dichromatic number}
 
-% TODO(author): fill in name, affiliation and e-mail before circulating.
-\author{[Author name]}
-\address{[Affiliation]}
-\email{[e-mail]}
+\author{Salvatore Stone Mele}
+\email{ssmele1995@gmail.com}
+\thanks{Lean sources, code and computations: \url{https://github.com/ssmele/learning_on_lean}.}
 
 \date{Draft of 6 December 2026}
 
@@ -591,8 +590,8 @@ Numerically, every vertex in a non-bipartite component of $\Sh^{(s)}_n$ lies on 
 of fixed order have bounded chromatic number inside towers whose $r_t$ grow, so towers with bounded
 $\chi_f$ need a different argument.
 
-We also computed $\dichi$ for small towers with a SAT solver built on CaDiCaL~\cite{CaDiCaL} (code and certificates accompany the Lean
-files). Every tower from $C_5$ that we tried has $\dichi=2$ while $\chi\le5$, and $\dichi\ge3$ once
+We also computed $\dichi$ for small towers with a SAT solver built on CaDiCaL~\cite{CaDiCaL} (code and certificates are in the repository
+of Section~\ref{sec:lean}). Every tower from $C_5$ that we tried has $\dichi=2$ while $\chi\le5$, and $\dichi\ge3$ once
 $\chi=7$, including the towers $\Myc_5\Myc_4\Myc_3\Myc_2(C_5)$ and $\Myc_6\Myc_5\Myc_4\Myc_3(C_5)$
 (686 and 1957 vertices), where uniformly random orientations already need $3$ colours. The case $\chi=6$
 was not resolved.
@@ -604,7 +603,9 @@ was not resolved.
 The results of Sections~\ref{sec:pairs}--\ref{sec:sparse} are verified in Lean~4 (v4.33.1) with
 Mathlib, importing the definitions of Problem~761 from formal-conjectures~\cite{FC}: $\dichi(G)$ is
 the infimum of $k$ such that every orientation of $G$ admits a colouring with $k$ colours and no
-monochromatic directed cycle. The main formal statements are:
+monochromatic directed cycle. The Lean sources, the computations and this paper are available at
+\url{https://github.com/ssmele/learning_on_lean}, in the directory \texttt{erdos761}.
+The main formal statements are:
 \begin{itemize}[leftmargin=*]
 \item \texttt{E761Shift.shift\_dichromatic}: $\forall k\,\exists n$, $k+1\le\dichi(\Sh^{(2)}_n)$;
 \item \texttt{E761GenShift.tupleShift\_dichromatic}: the same for $r$-tuples, every $r\ge2$;

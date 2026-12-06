@@ -4,11 +4,11 @@
 
     latexmk -pdf main.tex
 
-or `pdflatex main.tex` twice.
+or `pdflatex main.tex` twice. On GitHub, the workflow `.github/workflows/erdos761-paper.yml` rebuilds
+`main.pdf` in this directory whenever `main.tex` changes on `main` (it can also be run by hand).
 
 Before circulating:
-- fill in the author block (marked `TODO(author)`);
-- decide the wording of the AI-assistance acknowledgement (also marked `TODO(author)`);
+- decide the wording of the AI-assistance acknowledgement (marked `TODO(author)` in main.tex);
 - novelty: closest prior work is Soukup, arXiv 1608.06981, Thm 4.5 (infinite cardinals);
   see ../NOTES.md §15 for the literature check.
 

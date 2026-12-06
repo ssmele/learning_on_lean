@@ -1,0 +1,36 @@
+# Builds the Erdős 761 paper (erdos761/paper/main.tex) with TeX Live and commits the PDF next to it,
+# so the latest version can be read on GitHub at erdos761/paper/main.pdf. Also keeps the PDF as a run
+# artifact. Runs when main.tex changes on main, or by hand.
+name: erdos761-paper
+on:
+  push:
+    branches: [main]
+    paths:
+      - erdos761/paper/main.tex
+      - .github/workflows/erdos761-paper.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: erdos761-paper
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile with latexmk
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: main.tex
+          working_directory: erdos761/paper
+      - uses: actions/upload-artifact@v4
+        with:
+          name: erdos761-paper
+          path: erdos761/paper/main.pdf
+      - name: Commit the PDF
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          file_pattern: erdos761/paper/main.pdf
+          commit_message: 'erdos761: rebuild paper PDF'
