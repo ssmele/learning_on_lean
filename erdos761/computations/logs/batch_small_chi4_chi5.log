@@ -1,0 +1,3 @@
+RESULT M2C5_chi4 n=11 m=20 k=2: NONE: every orientation is k-dicolourable rounds=1 0.0s
+RESULT M2M2C5_chi5 n=23 m=71 k=2: NONE: every orientation is k-dicolourable rounds=16 0.0s
+RESULT M2M3C5_chi5 n=33 m=106 k=2: NONE: every orientation is k-dicolourable rounds=33 0.0s

@@ -1,4 +1,4 @@
-# Paper draft: The Erdős–Neumann-Lara conjecture for shift graphs
+# Paper draft: Shift graphs have unbounded dichromatic number
 
 `main.tex` is a self-contained LaTeX source (amsart, bibliography inline). Build with
 
@@ -15,5 +15,6 @@ Before circulating:
 Scope: Theorems 1.3, 1.4 and Sections 3–5 are formally verified (see ../*.lean and Section 8).
 Section 6 (degree bound, large girth) is paper only: proofs re-checked line by line on 2026-12-06;
 Proposition 6.4 rests on computations/cyc_enum.py; Corollary 6.5 cites LPS Ramanujan graphs.
-Section 7 (Mycielski graphs) is paper plus computation; the odd-walk bound used after
-Proposition 7.2 is numerical only and is stated as conditional.
+Section 7 (Mycielski graphs) is a short remarks section: two proved propositions, one paragraph of
+computations (see computations/logs), and the odd-walk bound posed as an open question in Section 9.
+Primary sources checked: Erdős 1979 (Manitoba) and Neumann-Lara 1982 (JCTB); see ../NOTES.md §19–20.

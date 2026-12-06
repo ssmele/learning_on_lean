@@ -3,7 +3,6 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
 \usepackage{enumitem}
-\usepackage{booktabs}
 \usepackage[margin=1.1in]{geometry}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
@@ -26,7 +25,7 @@
 \newcommand{\TT}{T\!T}
 \DeclareMathOperator{\Myc}{M}
 
-\title{The Erd\H{o}s--Neumann-Lara conjecture for shift graphs}
+\title{Shift graphs have unbounded dichromatic number}
 
 % TODO(author): fill in name, affiliation and e-mail before circulating.
 \author{[Author name]}
@@ -38,23 +37,18 @@
 \begin{document}
 
 \begin{abstract}
-The dichromatic number of a graph $G$ is the largest number of colours needed, over all
-orientations of $G$, to colour the vertices so that every colour class induces an acyclic
-subdigraph. Erd\H{o}s and Neumann-Lara conjectured that graphs of large chromatic number have large
-dichromatic number. Mohar and Wu proved the fractional analogue, which settles the conjecture for every
-family whose fractional chromatic number is unbounded. We prove the conjecture for the finite shift
-graphs of every order: the shift graph on $r$-tuples of $[n]$ has dichromatic number tending to
-infinity with $n$, and for pairs it is at least $\log_3 n - O(\log\log n)$, a constant fraction of its
-chromatic number $\lceil \log_2 n \rceil$. Shift graphs have fractional chromatic number at most $4$, so
-they lie outside the reach of the Mohar--Wu theorem. The infinite analogue is due to Soukup, whose
-set-theoretic method does not apply to finite graphs. We also give explicit $C_4$-free and girth-$8$
-subgraphs of shift graphs, and random subgraphs of arbitrarily large girth, with unbounded dichromatic
-number, and we show that every graph satisfies $\dichi(G)\ge\chi(G)/(4\log_2(\Delta+1)+10)$, so that a
-counterexample must have chromatic number logarithmic in its maximum degree in every subgraph. Finally
-we discuss generalized Mycielski graphs, a natural
-remaining test family: ordinary Mycielski towers contain arbitrarily large shift graphs, while an
-odd-walk obstruction prevents shift graphs of fixed order from witnessing growth in towers whose
-number of levels grows. The main theorems are formally verified in Lean~4.
+The dichromatic number of a graph is the largest number of colours needed, over all orientations, to
+colour its vertices so that every colour class induces an acyclic subdigraph. Erd\H{o}s and
+Neumann-Lara asked whether graphs of large chromatic number must have large dichromatic number; the
+question is open in general, and by a theorem of Mohar and Wu any counterexample has bounded fractional
+chromatic number. Shift graphs are the classical family with this property. We show that they satisfy
+the conjecture: the shift graph on $r$-tuples of $[n]$ has dichromatic number tending to infinity, and
+for pairs it is at least $\log_3 n-O(\log\log n)$, a constant fraction of its chromatic number
+$\lceil\log_2 n\rceil$. This is a finite counterpart of a theorem of Soukup for infinite cardinals,
+with a different, counting-based proof. The argument survives sparsification: there are explicit
+$C_4$-free and girth-$8$ subgraphs of shift graphs, and subgraphs of every girth, with unbounded
+dichromatic number. The results for complete shift graphs and their $C_4$-free subgraphs are formally
+verified in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -147,17 +141,14 @@ Theorems~\ref{thm:main} and~\ref{thm:c4} are formally verified in Lean~4 with Ma
 definitions of Problem~761 in formal-conjectures (Section~\ref{sec:lean}).
 
 Section~\ref{sec:girth} places these results in context. Every graph satisfies
-$\dichi(G)\ge\chi(G)/(4\log_2(\Delta+1)+10)$ (Theorem~\ref{thm:E}), so a counterexample must have
+$\dichi(G)\ge\chi(G)/(4\log_2(\Delta+1)+10)$ (Proposition~\ref{thm:E}), so a counterexample must have
 $\chi(H)=O(\log\Delta(H))$ in every subgraph $H$; shift graphs lie exactly on this boundary. Within this
 boundary class, large girth does not help: random subgraphs of shift graphs of any fixed girth still have
 unbounded dichromatic number (Theorem~\ref{thm:F}), and there are explicit examples of girth $8$
 (Corollary~\ref{cor:girth8}).
 
-Section~\ref{sec:myc} turns to generalized Mycielski graphs, the most natural remaining family of
-triangle-free graphs with large $\chi$ and bounded $\chi_f$~\cite{Tar01}. We show that ordinary
-Mycielski towers contain arbitrarily large shift graphs (Proposition~\ref{prop:mycembed}), prove an
-obstruction to using shift graphs of fixed order inside towers with a growing number of levels
-(Proposition~\ref{prop:obstruction}), and report computations of $\dichi$ for small Mycielski graphs.
+Section~\ref{sec:myc} briefly discusses generalized Mycielski graphs, the most natural remaining test
+family~\cite{Tar01}, and explains why shift graphs of fixed order do not settle it.
 
 %======================================================================
 \section{Line digraphs and bicliques}\label{sec:prelim}
@@ -386,7 +377,7 @@ Larger girth is treated in Section~\ref{sec:girth}.
 %======================================================================
 
 Shift graphs have $\chi(\Sh^{(2)}_n)\approx\log_2 n$ and maximum degree about $n$, so their chromatic
-number is logarithmic in the maximum degree. The next theorem shows that this is forced: any family with
+number is logarithmic in the maximum degree. The next proposition shows that this is forced: any family with
 $\chi$ large compared with $\log\Delta$ satisfies Question~\ref{q:enl}. It is the maximum-degree version
 of the bound $\chi(G)\le2\dichi(G)(1+\log_2n)$ of Aboulker, Havet, Pirot and Schabanel~\cite{AHPS},
 obtained by replacing their union bound with the Local Lemma; we include the short proof since we could
@@ -404,12 +395,12 @@ sequence, pick a vertex $v$ of in-degree $0$: all its edges point away from it. 
 in-degrees of its neighbours, and repeat; the orientation is reconstructed uniquely.
 \end{proof}
 
-\begin{theorem}\label{thm:E}
+\begin{proposition}\label{thm:E}
 Every graph $G$ with maximum degree $\Delta\ge1$ satisfies
 \[
   \dichi(G)\;\ge\;\frac{\chi(G)}{4\log_2(\Delta+1)+10}.
 \]
-\end{theorem}
+\end{proposition}
 
 \begin{proof}
 Let $m=\lceil4\log_2(\Delta+1)+10\rceil$ and orient every edge of $G$ uniformly at random. Let $\mathcal B$
@@ -540,7 +531,7 @@ Beyond girth $8$, an explicit construction would need a rule that depends on the
 well; Theorem~\ref{thm:F} shows that random rules work.
 
 %======================================================================
-\section{Generalized Mycielski graphs}\label{sec:myc}
+\section{Remarks on generalized Mycielski graphs}\label{sec:myc}
 %======================================================================
 
 For a graph $G$ and $r\ge1$, the \emph{generalized Mycielskian} $\Myc_r(G)$ has vertices $(v,i)$ for
@@ -577,9 +568,9 @@ $\Sh^{(2)}_5$ in $\Myc(C_5)$, sending $(1,4)$ to an unused level-$1$ vertex, whi
 adjacent to $z$. Induction and Theorem~\ref{thm:main} give the rest.
 \end{proof}
 
-Computer search (SAT) shows $\Sh^{(r)}_{n+1}\subseteq\Myc_r(\Sh^{(r)}_n)$ for $r=3,4$ and small $n$, but
-$\Sh^{(s)}_{n+1}\not\subseteq\Myc_r(\Sh^{(s)}_n)$ when $r>s$. The following explains the second
-phenomenon.
+Ordinary towers have $\chi_f\to\infty$ anyway, so this adds nothing new for them. For larger $r$,
+computer search finds $\Sh^{(s)}_{n+1}\not\subseteq\Myc_r(\Sh^{(s)}_n)$ whenever $r>s$. The
+following obstruction is behind this.
 
 \begin{proposition}\label{prop:obstruction}
 Let $H$ be a graph in which every vertex lies on an odd closed walk of length less than $2r+1$. Then
@@ -595,39 +586,16 @@ of $H$ to an odd closed walk of the same length, so no vertex maps to $z$. Final
 $(v,i)\mapsto v$ is a homomorphism $\Myc_r(G)-z\to G$.
 \end{proof}
 
-Components of $\Sh^{(s)}_n$ that are bipartite are irrelevant for colouring. Numerically, for
-$s\le5$ and $n\le12$, every vertex in a non-bipartite component of $\Sh^{(s)}_n$ lies on an odd closed
-walk of length at most $s^2+s+1$. If this holds in general, Proposition~\ref{prop:obstruction} shows
-that in a tower whose $r_t$ eventually exceeds $(s^2+s)/2$, the shift graphs $\Sh^{(s)}_n$ inside it have
-bounded chromatic number. So shift graphs of fixed order cannot witness $\dichi\to\infty$ in towers with
-bounded $\chi_f$, and a different argument is needed there.
+Numerically, every vertex in a non-bipartite component of $\Sh^{(s)}_n$ lies on a short odd closed walk
+(see the open questions in Section~\ref{sec:open}); if this holds in general, Proposition~\ref{prop:obstruction} implies that shift graphs
+of fixed order have bounded chromatic number inside towers whose $r_t$ grow, so towers with bounded
+$\chi_f$ need a different argument.
 
-\subsection*{Computations}
-Using a SAT-based search (an incremental CaDiCaL~\cite{CaDiCaL} master problem over orientations
-and an exact dicolouring check with lazy cycle cuts) we obtained the following values; certificates
-and code are available with the Lean files.
-
-\begin{center}
-\begin{tabular}{@{}lrrl@{}}
-\toprule
-Graph & vertices & $\chi$ & $\dichi$ \\
-\midrule
-$\Myc(C_5)$ (Gr\"otzsch) & 11 & 4 & $2$ \\
-$\Myc^2(C_5)$ & 23 & 5 & $2$ \\
-$\Myc_2(\Myc_3(C_5))$, $\Myc_3(\Myc_2(C_5))$, $\Myc_3(\Myc_3(C_5))$ & 33, 34, 49 & 5 & $2$ \\
-$\Myc^4(C_5)$ & 95 & 7 & $\ge3$ \\
-$\Myc_5\Myc_4\Myc_3\Myc_2(C_5)$ & 686 & 7 & $\ge3$ \\
-$\Myc_6\Myc_5\Myc_4\Myc_3(C_5)$ & 1957 & 7 & $\ge3$ \\
-$\Myc_3^{\,4}(C_5)$ & 445 & 7 & $\ge3$ \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-The lower bounds $\dichi\ge3$ come from explicit orientations (in fact uniformly random ones) for which
-the SAT solver proves that no $2$-dicolouring exists; for $\Myc^4(C_5)$ this was confirmed with two
-independent encodings. In every tower shape we tried, random orientations failed to force $3$ colours at
-$\chi=6$ and always forced them at $\chi=7$, independently of the number of levels. This suggests that
-random orientations might already witness $\dichi\to\infty$ for generalized Mycielski towers.
+We also computed $\dichi$ for small towers with a SAT solver built on CaDiCaL~\cite{CaDiCaL} (code and certificates accompany the Lean
+files). Every tower from $C_5$ that we tried has $\dichi=2$ while $\chi\le5$, and $\dichi\ge3$ once
+$\chi=7$, including the towers $\Myc_5\Myc_4\Myc_3\Myc_2(C_5)$ and $\Myc_6\Myc_5\Myc_4\Myc_3(C_5)$
+(686 and 1957 vertices), where uniformly random orientations already need $3$ colours. The case $\chi=6$
+was not resolved.
 
 %======================================================================
 \section{Formal verification}\label{sec:lean}
@@ -650,13 +618,13 @@ They depend only on the standard axioms \texttt{propext}, \texttt{Classical.choi
 union bound counts acyclic orientations through reachability ranks, giving $(2t+1)^{2t}$ in place of
 $(2t)!$, and types are counted as $4^k$ rather than $3^k$.
 
-The results of Section~\ref{sec:girth} are not formalized: Theorem~\ref{thm:E} needs the Local Lemma,
+The results of Section~\ref{sec:girth} are not formalized: Proposition~\ref{thm:E} needs the Local Lemma,
 Theorem~\ref{thm:F} needs Chernoff bounds and factorial moments, and Corollary~\ref{cor:girth8} relies on
 the Lubotzky--Phillips--Sarnak graphs. The enumeration behind Proposition~\ref{prop:hrule} is a short
 script included with the computations. Section~\ref{sec:myc} is likewise not formalized.
 
 %======================================================================
-\section{Open questions}
+\section{Open questions}\label{sec:open}
 %======================================================================
 
 \begin{enumerate}[leftmargin=*]
