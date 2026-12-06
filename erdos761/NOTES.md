@@ -447,3 +447,16 @@ Source: users.renyi.hu/~p_erdos/1980-30.pdf (image scan), §III, pp. 17–21, al
 - NO mention of shift graphs, line digraphs, Kneser graphs or any bounded-χ_f family.
 Consequences: main theorem novelty unaffected. Large girth + large δ is theirs (1979); our Thm F's
 content is girth inside shift graphs with χ_f ≤ 4. Paper §6 now credits both points.
+
+## 20. Neumann-Lara 1982 (JCTB 33, 265–270) read in full (2026-12-06)
+Digraph paper only. Defines acyclic colourings and d_k(D); d_k(G*) = χ(G) for the symmetric digraph.
+Results: minimal n-dichromatic digraphs are strong with no cutpoints; d_k = max over strong components;
+no odd cycles implies d_k ≤ 2; recolouring lemma via p-stable sets; minimal (k+1)-dichromatic digraphs
+have many arc-disjoint cycles of prescribed residues mod m, every arc on an odd cycle of length ≥ k
+(extends Erdős–Hajnal), strongly k-arc-connected (extends Dirac); d_k(D) ≤ min(Δ⁺, Δ⁻) + 1;
+d_k(D[H]) ≥ d_k(D) + d_k(H) − 1. Last paragraph: Erdős and Neumann-Lara "introduce and investigate"
+the undirected dichromatic number in a forthcoming paper ("On the dichromatic number of a graph, in
+preparation", ref [4]); cites the 1979 Manitoba paper as ref [2].
+NO mention of shift graphs, line digraphs, Kneser graphs, fractional χ, or the large-χ question.
+Novelty unaffected; no paper change needed. Ref [4] appears never to have been published (the problem
+literature cites the 1979 Manitoba paper as the source).
