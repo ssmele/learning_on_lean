@@ -390,7 +390,8 @@ number is logarithmic in the maximum degree. The next theorem shows that this is
 $\chi$ large compared with $\log\Delta$ satisfies Question~\ref{q:enl}. It is the maximum-degree version
 of the bound $\chi(G)\le2\dichi(G)(1+\log_2n)$ of Aboulker, Havet, Pirot and Schabanel~\cite{AHPS},
 obtained by replacing their union bound with the Local Lemma; we include the short proof since we could
-not find the statement in the literature, though it may well be known.
+not find the statement in the literature, though it may well be known. (Erd\H{o}s and Neumann-Lara asked
+for the opposite bound, whether $\Delta(G)\le n$ forces $\dichi(G)=o(n)$~\cite{Erd79}.)
 
 \begin{lemma}\label{lem:indeg}
 An acyclic orientation of a graph $H$ is determined by its in-degree sequence. Hence $H$ has at most
@@ -443,7 +444,10 @@ which holds since $2\log_2(8e)<8.9$ and $m-1\ge4\log_2(\Delta+1)+9$.
 By monotonicity of $\dichi$ under subgraphs, a counterexample to Question~\ref{q:enl} must have
 $\chi(H)=O(\log\Delta(H))$ for every subgraph $H$. Shift graphs sit exactly on this boundary. Random
 graphs of large girth (where $\chi\approx\Delta/\log\Delta$) are far from it, but sparse subgraphs of shift
-graphs are not, and large girth does not help a potential counterexample there:
+graphs are not, and large girth does not help a potential counterexample there. Graphs of arbitrarily
+large girth and dichromatic number were already announced by Erd\H{o}s and Neumann-Lara~\cite{Erd79};
+the point of the next theorem is that such graphs exist with fractional chromatic number at most~$4$,
+inside shift graphs:
 
 \begin{theorem}\label{thm:F}
 Let $g\ge3$ and $0<\theta<1/(g+1)$. For all large $n$ there is a subgraph $H'\subseteq\Sh^{(2)}_n$ with

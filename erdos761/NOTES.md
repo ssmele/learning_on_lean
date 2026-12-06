@@ -435,3 +435,15 @@ vertex encoding (each new vertex ≤ n choices, e(F) ≥ v(F) since min degree 2
 Girth-8: cyc_enum.py re-run (0,1,6,20,568 cycles for L = 3..7, none with forest outer pairs; 84/4545
 at L = 8). LPS X^{p,q} with p⁴ ≤ q ≤ 2^{√p} (Siegel–Walfisz), condition 3^k ≤ d/(10k(λ+7 log₂ n)),
 δ ≥ ½ log₃ d − O(log log d).
+
+## 19. Erdős 1979 (Manitoba, Congr. Numer. 27) read (2026-12-06)
+Source: users.renyi.hu/~p_erdos/1980-30.pdf (image scan), §III, pp. 17–21, all pages read.
+- Defines d_k(G) = dichromatic number (max over orientations); asks: is h(ℓ) = min{d_k(G): k(G)=ℓ}
+  unbounded? "We could not even prove that h(ℓ) > 2 for ℓ > ℓ_0."
+- Results announced (with Neumann-Lara): d_k(K_n) = Θ(n/log n); d_k(K_n(n)) = n (complete n-partite);
+  composition G[\bar K_m] has d_k = k(G) for large m; d_k(G(n)) = Θ(n/log n) for almost all G(n);
+  for every r, ℓ a graph with girth > r and d_k ≥ ℓ; f_d(n,k) = n²/(2(k−1)) + O(n^{2−1/k}).
+- Asks: does max degree ≤ n force d_k(G) = o(n), perhaps < cn/log n?
+- NO mention of shift graphs, line digraphs, Kneser graphs or any bounded-χ_f family.
+Consequences: main theorem novelty unaffected. Large girth + large δ is theirs (1979); our Thm F's
+content is girth inside shift graphs with χ_f ≤ 4. Paper §6 now credits both points.
