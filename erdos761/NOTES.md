@@ -425,3 +425,13 @@ Rigorous statement: if every vertex of H lies on an odd closed walk of length < 
 component), then every hom H → M_r(G) avoids the apex modulo bipartite parts, and χ(H) ≤ max(χ(G), 2).
 So the shift-graph obstruction is rigorous only for r > (s²+s)/2 GIVEN the walk bound; SAT shows failure
 already for r > s.
+
+## 18. Paper: Section 6 added (2026-12-06)
+Theorem E re-proved for the paper with constant +10 (was +13): acyclic orientations are determined by
+in-degree sequences (≤ ∏(d+1)), connected b-sets through a vertex ≤ (4Δ)^{b-1} (DFS encoding),
+x_B = (8Δ)^{-|B|}; needs m − 1 ≥ 2 log₂(8e) + 4 log₂(Δ+1) (2 log₂(8e) ≈ 8.885).
+Theorem F re-proved with 3^k types: δ ≥ θ log₃ n − O(log log n); factorial moment with first-visit
+vertex encoding (each new vertex ≤ n choices, e(F) ≥ v(F) since min degree 2).
+Girth-8: cyc_enum.py re-run (0,1,6,20,568 cycles for L = 3..7, none with forest outer pairs; 84/4545
+at L = 8). LPS X^{p,q} with p⁴ ≤ q ≤ 2^{√p} (Siegel–Walfisz), condition 3^k ≤ d/(10k(λ+7 log₂ n)),
+δ ≥ ½ log₃ d − O(log log d).

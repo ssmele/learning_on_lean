@@ -47,8 +47,11 @@ graphs of every order: the shift graph on $r$-tuples of $[n]$ has dichromatic nu
 infinity with $n$, and for pairs it is at least $\log_3 n - O(\log\log n)$, a constant fraction of its
 chromatic number $\lceil \log_2 n \rceil$. Shift graphs have fractional chromatic number at most $4$, so
 they lie outside the reach of the Mohar--Wu theorem. The infinite analogue is due to Soukup, whose
-set-theoretic method does not apply to finite graphs. We also give explicit $C_4$-free subgraphs of
-shift graphs with unbounded dichromatic number, and we discuss generalized Mycielski graphs, a natural
+set-theoretic method does not apply to finite graphs. We also give explicit $C_4$-free and girth-$8$
+subgraphs of shift graphs, and random subgraphs of arbitrarily large girth, with unbounded dichromatic
+number, and we show that every graph satisfies $\dichi(G)\ge\chi(G)/(4\log_2(\Delta+1)+10)$, so that a
+counterexample must have chromatic number logarithmic in its maximum degree in every subgraph. Finally
+we discuss generalized Mycielski graphs, a natural
 remaining test family: ordinary Mycielski towers contain arbitrarily large shift graphs, while an
 odd-walk obstruction prevents shift graphs of fixed order from witnessing growth in towers whose
 number of levels grows. The main theorems are formally verified in Lean~4.
@@ -142,6 +145,13 @@ $\Sh^{(r)}_n$ with $\dichi(G)>k$. (Being a subgraph of $\Sh^{(r)}_n$, $G$ has $\
 
 Theorems~\ref{thm:main} and~\ref{thm:c4} are formally verified in Lean~4 with Mathlib, against the
 definitions of Problem~761 in formal-conjectures (Section~\ref{sec:lean}).
+
+Section~\ref{sec:girth} places these results in context. Every graph satisfies
+$\dichi(G)\ge\chi(G)/(4\log_2(\Delta+1)+10)$ (Theorem~\ref{thm:E}), so a counterexample must have
+$\chi(H)=O(\log\Delta(H))$ in every subgraph $H$; shift graphs lie exactly on this boundary. Within this
+boundary class, large girth does not help: random subgraphs of shift graphs of any fixed girth still have
+unbounded dichromatic number (Theorem~\ref{thm:F}), and there are explicit examples of girth $8$
+(Corollary~\ref{cor:girth8}).
 
 Section~\ref{sec:myc} turns to generalized Mycielski graphs, the most natural remaining family of
 triangle-free graphs with large $\chi$ and bounded $\chi_f$~\cite{Tar01}. We show that ordinary
@@ -368,9 +378,162 @@ both constructions and the full parameter arithmetic are verified in Lean (Secti
 
 \begin{remark}
 Numerically, $G_p$ has girth $5$, and the analogous graphs for triples and $4$-tuples have girth~$6$.
-Larger girth with unbounded $\dichi$ can be obtained by a random construction and an alteration
-argument; we do not pursue this here.
+Larger girth is treated in Section~\ref{sec:girth}.
 \end{remark}
+
+%======================================================================
+\section{A degree bound, and large girth}\label{sec:girth}
+%======================================================================
+
+Shift graphs have $\chi(\Sh^{(2)}_n)\approx\log_2 n$ and maximum degree about $n$, so their chromatic
+number is logarithmic in the maximum degree. The next theorem shows that this is forced: any family with
+$\chi$ large compared with $\log\Delta$ satisfies Question~\ref{q:enl}. It is the maximum-degree version
+of the bound $\chi(G)\le2\dichi(G)(1+\log_2n)$ of Aboulker, Havet, Pirot and Schabanel~\cite{AHPS},
+obtained by replacing their union bound with the Local Lemma; we include the short proof since we could
+not find the statement in the literature, though it may well be known.
+
+\begin{lemma}\label{lem:indeg}
+An acyclic orientation of a graph $H$ is determined by its in-degree sequence. Hence $H$ has at most
+$\prod_{v}(d_H(v)+1)$ acyclic orientations.
+\end{lemma}
+
+\begin{proof}
+In an acyclic orientation the vertices of in-degree $0$ are exactly the sources. Given the in-degree
+sequence, pick a vertex $v$ of in-degree $0$: all its edges point away from it. Delete $v$, decrease the
+in-degrees of its neighbours, and repeat; the orientation is reconstructed uniquely.
+\end{proof}
+
+\begin{theorem}\label{thm:E}
+Every graph $G$ with maximum degree $\Delta\ge1$ satisfies
+\[
+  \dichi(G)\;\ge\;\frac{\chi(G)}{4\log_2(\Delta+1)+10}.
+\]
+\end{theorem}
+
+\begin{proof}
+Let $m=\lceil4\log_2(\Delta+1)+10\rceil$ and orient every edge of $G$ uniformly at random. Let $\mathcal B$
+be the family of vertex sets $B$ such that $G[B]$ is connected and has minimum degree at least $m-1$, and
+let $E_B$ be the event that the orientation of $G[B]$ is acyclic.
+
+If no $E_B$ occurs, then every vertex set $A$ that is acyclic in the orientation satisfies
+$\chi(G[A])\le m-1$. Indeed, otherwise $G[A]$ is not $(m-2)$-degenerate, so its $(m-1)$-core is
+nonempty, and any component $C$ of the core lies in $\mathcal B$ with $G[C]$ acyclic. Then a dicolouring
+with $\dichi$ colours gives a proper colouring with $\dichi\cdot(m-1)$ colours, so
+$\chi(G)\le\dichi(G)(m-1)\le\dichi(G)(4\log_2(\Delta+1)+10)$.
+
+It remains to show that with positive probability no $E_B$ occurs. For $|B|=b$, $G[B]$ has at least
+$(m-1)b/2$ edges, so by Lemma~\ref{lem:indeg}
+\[
+  \Pr(E_B)\;\le\;(\Delta+1)^b\,2^{-(m-1)b/2}.
+\]
+The event $E_B$ is mutually independent of all $E_{B'}$ with $B'\cap B=\emptyset$. A connected set of
+$b'$ vertices containing a fixed vertex has a spanning tree, which can be encoded by a depth-first closed
+walk of length $2(b'-1)$ in which each step either backtracks or moves to one of at most $\Delta$
+neighbours; so there are at most $(4\Delta)^{b'-1}$ such sets, and at most $b(4\Delta)^{b'-1}$ sets
+$B'\in\mathcal B$ of size $b'$ meet $B$. Put $x_B=(8\Delta)^{-|B|}\le\frac12$. Using $1-x\ge e^{-2x}$,
+\[
+  \prod_{B'\cap B\neq\emptyset}(1-x_{B'})\;\ge\;\exp\Bigl(-2b\sum_{b'\ge1}(4\Delta)^{b'-1}(8\Delta)^{-b'}\Bigr)
+  \;=\;\exp\bigl(-b/(2\Delta)\bigr)\;\ge\;e^{-b}.
+\]
+So the Local Lemma~\cite{EL75,AS} applies provided
+$(\Delta+1)2^{-(m-1)/2}\le(8e\Delta)^{-1}$, that is, $m-1\ge2\log_2(8e)+2\log_2\Delta+2\log_2(\Delta+1)$,
+which holds since $2\log_2(8e)<8.9$ and $m-1\ge4\log_2(\Delta+1)+9$.
+\end{proof}
+
+By monotonicity of $\dichi$ under subgraphs, a counterexample to Question~\ref{q:enl} must have
+$\chi(H)=O(\log\Delta(H))$ for every subgraph $H$. Shift graphs sit exactly on this boundary. Random
+graphs of large girth (where $\chi\approx\Delta/\log\Delta$) are far from it, but sparse subgraphs of shift
+graphs are not, and large girth does not help a potential counterexample there:
+
+\begin{theorem}\label{thm:F}
+Let $g\ge3$ and $0<\theta<1/(g+1)$. For all large $n$ there is a subgraph $H'\subseteq\Sh^{(2)}_n$ with
+girth greater than $g$, maximum degree at most $2n^\theta$, $\chi_f(H')\le4$, and
+\[
+  \dichi(H')\;\ge\;\theta\log_3n-O(\log\log n).
+\]
+\end{theorem}
+
+\begin{proof}
+Let $p=n^{\theta-1}$ and let $H_p$ keep each edge of $\Sh^{(2)}_n$ independently with probability $p$.
+Call a vertex \emph{bad} if it lies on a cycle of length at most $g$ in $H_p$, and let $H'$ be $H_p$
+with all edges at bad vertices removed; then $H'$ has girth greater than $g$. Let
+$t=\lceil Cn^{1-\theta}\log_2n\rceil$ with $C=C(g,\theta)$ large, and recall that the pieces of
+$\Sh^{(2)}_n=L(\TT_n)$ are the bicliques $B_j$ between $\In(j)=\{(i,j)\}$ and $\Out(j)=\{(j,l)\}$.
+
+\emph{(1) Few bad vertices per piece.} Let $Z$ be the number of bad vertices in $\In(j)$ (or in
+$\Out(j)$) and fix $s\ge3/(1-\theta(g+1))$. A set of $s$ bad vertices comes with witness cycles
+$C_1,\dots,C_s$ of length at most $g$; let $F$ be their union. Listing the cycles as vertex sequences,
+each vertex of $F$ that appears for the first time is either a starting vertex in $\In(j)$ or a neighbour of
+the previous vertex, so it has at most $n$ choices, while repeated vertices have $O_{s,g}(1)$ choices.
+Every vertex of $F$ has degree at least $2$ in $F$, so $e(F)\ge v(F)$, and
+\[
+  \mathbb E\binom Zs\;\le\;\sum_{v\le sg}O_{s,g}(1)\,n^{v}p^{v}\;=\;O_{s,g}\bigl(n^{\theta sg}\bigr).
+\]
+By Markov's inequality,
+$\Pr(Z\ge t/2)\le\mathbb E\binom Zs\big/\binom{\lceil t/2\rceil}{s}=O\bigl(n^{-s(1-\theta(g+1))}\bigr)=O(n^{-3})$,
+and a union bound over the $2n$ sides of pieces shows that with high probability every side of every
+piece has fewer than $t/2$ bad vertices.
+
+\emph{(2) Half-size grids are dense in $H_p$.} For a piece $B_j$ and sets $A\subseteq\In(j)$,
+$A'\subseteq\Out(j)$ of size $u=\lceil t/2\rceil$, the number $X$ of $H_p$-edges between them is
+binomial with mean $\mu=pu^2\ge(pt)t/4\ge(C/4)\,t\log_2 n$. By Chernoff's bound
+$\Pr(X\le\mu/2)\le e^{-\mu/8}$, and there are at most $n^{2u+1}$ choices of $(j,A,A')$, so for $C$
+large, with high probability every such pair spans at least $\mu/2$ edges of $H_p$.
+
+\emph{(3) $H'$ is dense.} Let $S\subseteq\In(j)$ and $T\subseteq\Out(j)$ have size $t$. By (1) each
+contains at least $\lceil t/2\rceil$ good vertices, and edges of $H_p$ between good vertices survive in
+$H'$, so by (2) the pair $(S,T)$ spans at least $(C/8)t\log_2n$ edges of $H'$. For $C$ large this
+exceeds $\log_2\bigl(n\,m^{2t}(2t)!\bigr)\le 7t\log_2 n$, so Theorem~\ref{thm:Bprime} applies with
+$D=\TT_n$, and $\dichi(H')\ge k+1$ whenever $n>(3^k+2)(4k(t-1)+1)$. As $t=O(n^{1-\theta}\log n)$, this
+holds for $k=\theta\log_3n-O(\log\log n)$.
+
+Finally, vertex degrees in $H_p$ are binomial with mean at most $n^\theta$, so by Chernoff they are all
+at most $2n^\theta$ with high probability, and $\chi_f(H')\le\chi_f(\Sh^{(2)}_n)\le4$.
+\end{proof}
+
+For an explicit construction of large girth, let $H$ be a graph on $[n]$ and let $G_H\subseteq\Sh^{(2)}_n$
+keep the edge $(i,j)\sim(j,l)$ if and only if $il\in E(H)$.
+
+\begin{proposition}\label{prop:hrule}
+$\operatorname{girth}(G_H)\ge\min(\operatorname{girth}(H),8)$.
+\end{proposition}
+
+\begin{proof}[Proof (computer-assisted)]
+A cycle of length $L$ in a shift graph uses at most $L+1$ distinct numbers (each step introduces at
+most one), so up to order-isomorphism it is a cycle of $\Sh^{(2)}_{L+1}$. Each of its edges
+$(i,j)\sim(j,l)$ requires the \emph{outer pair} $il$ to be an edge of $H$. An exhaustive enumeration
+shows that for $L=3,\dots,7$, in every cycle of $\Sh^{(2)}_{L+1}$ (there are $0,1,6,20,568$ of them) the
+distinct outer pairs contain a cycle, necessarily of length at most $L$. So a cycle of length $L\le7$ in
+$G_H$ yields a cycle of length at most $L$ in $H$.
+\end{proof}
+
+The bound $8$ is the limit of this rule: of the $4545$ cycles of length $8$ in $\Sh^{(2)}_9$, $84$ have
+outer pairs forming a forest, for instance the cycle
+$(0,1),(1,6),(6,8),(5,6),(0,5),(5,7),(7,8),(1,7)$, whose outer pairs are $06,18,58,07$, each used twice.
+
+\begin{corollary}\label{cor:girth8}
+There are explicit graphs $G_H\subseteq\Sh^{(2)}_n$ of girth at least $8$ with
+$\dichi(G_H)\ge\frac12\log_3d-O(\log\log d)\to\infty$, where $d=\Delta(H)$.
+\end{corollary}
+
+\begin{proof}
+Let $H$ be $d$-regular on $[n]$ with all nontrivial eigenvalues at most $\lambda$ in absolute value.
+In the piece $B_j$, sets $S\subseteq\In(j)$, $T\subseteq\Out(j)$ of size $t$ correspond to disjoint sets of
+$t$ vertices of $H$, and by the expander mixing lemma~\cite{AC88} they span at least
+$dt^2/n-\lambda t$ edges of $G_H$. This exceeds $7t\log_2 n$ once $t\ge n(\lambda+7\log_2n)/d$, so by
+Theorem~\ref{thm:Bprime}, $\dichi(G_H)\ge k+1$ whenever $3^k\le d/\bigl(10k(\lambda+7\log_2n)\bigr)$ and
+$n$ is large.
+Take for $H$ the Lubotzky--Phillips--Sarnak graph $X^{p,q}$~\cite{LPS88} with primes
+$p,q\equiv1\pmod4$ and $\bigl(\frac pq\bigr)=1$: it is $(p+1)$-regular and non-bipartite on
+$n=q(q^2-1)/2$ vertices, with $\lambda\le2\sqrt p$ and girth at least $2\log_pq$. Choosing
+$p^4\le q\le2^{\sqrt p}$ (possible for all large $p$ by the prime number theorem in arithmetic progressions
+of modulus $4p$, i.e.\ Siegel--Walfisz) gives girth at least $8$ and $\log_2n<3\log_2q\le3\sqrt d$, so
+$\lambda+7\log_2n\le23\sqrt d$ and $k=\frac12\log_3d-O(\log\log d)$ works. Proposition~\ref{prop:hrule}
+gives the girth of $G_H$.
+\end{proof}
+
+Beyond girth $8$, an explicit construction would need a rule that depends on the middle element $j$ as
+well; Theorem~\ref{thm:F} shows that random rules work.
 
 %======================================================================
 \section{Generalized Mycielski graphs}\label{sec:myc}
@@ -483,6 +646,11 @@ They depend only on the standard axioms \texttt{propext}, \texttt{Classical.choi
 union bound counts acyclic orientations through reachability ranks, giving $(2t+1)^{2t}$ in place of
 $(2t)!$, and types are counted as $4^k$ rather than $3^k$.
 
+The results of Section~\ref{sec:girth} are not formalized: Theorem~\ref{thm:E} needs the Local Lemma,
+Theorem~\ref{thm:F} needs Chernoff bounds and factorial moments, and Corollary~\ref{cor:girth8} relies on
+the Lubotzky--Phillips--Sarnak graphs. The enumeration behind Proposition~\ref{prop:hrule} is a short
+script included with the computations. Section~\ref{sec:myc} is likewise not formalized.
+
 %======================================================================
 \section{Open questions}
 %======================================================================
@@ -503,6 +671,15 @@ $(2t)!$, and types are counted as $4^k$ rather than $3^k$.
 %======================================================================
 \begin{thebibliography}{99}
 
+\bibitem{AC88}
+N.~Alon and F.~R.~K.~Chung,
+\emph{Explicit construction of linear sized tolerant networks},
+Discrete Math.\ 72 (1988), 15--19.
+
+\bibitem{AS}
+N.~Alon and J.~H.~Spencer,
+\emph{The Probabilistic Method}, 4th ed., Wiley (2016).
+
 \bibitem{AHPS}
 P.~Aboulker, F.~Havet, F.~Pirot and N.~Schabanel,
 \emph{Dichromatic number and forced subdivisions},
@@ -518,6 +695,11 @@ P.~Erd\H{o}s,
 \emph{Problems and results in number theory and graph theory},
 Proc.\ Ninth Manitoba Conference on Numerical Mathematics and Computing (1979), Congr.\ Numer.\ 27
 (1980), 3--21.
+
+\bibitem{EL75}
+P.~Erd\H{o}s and L.~Lov\'asz,
+\emph{Problems and results on $3$-chromatic hypergraphs and some related questions},
+in: Infinite and Finite Sets, Colloq.\ Math.\ Soc.\ J\'anos Bolyai 10 (1975), 609--627.
 
 \bibitem{EP761}
 Erd\H{o}s Problems website, Problem~761, \url{https://www.erdosproblems.com/761}.
@@ -551,6 +733,11 @@ arXiv:2603.01020 (2026).
 M.~Larsen, J.~Propp and D.~Ullman,
 \emph{The fractional chromatic number of Mycielski's graph},
 J.\ Graph Theory 19 (1995), 411--416.
+
+\bibitem{LPS88}
+A.~Lubotzky, R.~Phillips and P.~Sarnak,
+\emph{Ramanujan graphs},
+Combinatorica 8 (1988), 261--277.
 
 \bibitem{MW16}
 B.~Mohar and H.~Wu,
