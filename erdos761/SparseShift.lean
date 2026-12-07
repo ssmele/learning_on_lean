@@ -407,6 +407,108 @@ theorem sparse_not_dicolorable {n k t E : ℕ} (K : Fin n → Fin n → Fin n �
   have hcore := count_core _ (no_both_sparse K o ho c hc ⟨0, hk⟩)
   omega
 
+/-- The counting core with types given by the frequent out-colours alone. -/
+lemma count_core2 {n k t : ℕ} (col : Fin n × Fin n → Fin k)
+    (hnb : ∀ j α, α ∈ inL t col j → α ∉ outL t col j) : n ≤ 2 ^ k * (4 * k * t + 1) := by
+  classical
+  by_contra hn
+  push Not at hn
+  let τ : Fin n → Finset (Fin k) := fun j => outL t col j
+  obtain ⟨τ0, -, hQ⟩ := exists_lt_card_fiber_of_mul_lt_card_of_maps_to
+    (s := (univ : Finset (Fin n))) (t := (univ : Finset (Finset (Fin k))))
+    (f := τ) (n := 4 * k * t + 1) (fun _ _ => mem_univ _)
+    (by
+      rw [card_univ, card_univ, Fintype.card_finset, Fintype.card_fin, Fintype.card_fin]
+      exact hn)
+  set Q := univ.filter fun j => τ j = τ0 with hQdef
+  set q := Q.card
+  let A := (Q ×ˢ Q).filter fun p => p.1 < p.2
+  let Eo := A.filter fun p => col p ∉ outL t col p.1
+  let Ei := A.filter fun p => col p ∉ inL t col p.2
+  have hτ : ∀ j ∈ Q, τ j = τ0 := fun j hj => (mem_filter.mp hj).2
+  have hA : A ⊆ Eo ∪ Ei := by
+    intro p hp
+    have hp' := mem_filter.mp hp
+    have h1 : p.1 ∈ Q := (mem_product.mp hp'.1).1
+    have h2 : p.2 ∈ Q := (mem_product.mp hp'.1).2
+    have hsame : outL t col p.1 = outL t col p.2 := (hτ _ h1).trans (hτ _ h2).symm
+    by_cases ho : col p ∈ outL t col p.1
+    · refine mem_union_right _ (mem_filter.mpr ⟨hp, fun hi => ?_⟩)
+      exact hnb p.2 (col p) hi (hsame ▸ ho)
+    · exact mem_union_left _ (mem_filter.mpr ⟨hp, ho⟩)
+  have hEo : Eo.card ≤ q * (k * t) := by
+    rw [card_eq_sum_card_fiberwise (f := Prod.fst) (t := Q)
+      (fun p hp => (mem_product.mp (mem_filter.mp (mem_filter.mp hp).1).1).1)]
+    calc _ ≤ ∑ _i ∈ Q, k * t := by
+          apply sum_le_sum
+          intro i _
+          refine le_trans (card_le_card_of_injOn Prod.snd
+            (t := univ.filter fun l => i < l ∧ col (i, l) ∉ outL t col i) ?_ ?_) (out_exc t col i)
+          · intro p hp
+            simp only [Eo, A, mem_filter, mem_coe] at hp
+            obtain ⟨⟨⟨-, hlt⟩, hc⟩, rfl⟩ := hp
+            exact mem_filter.mpr ⟨mem_univ _, hlt, hc⟩
+          · intro p hp p' hp' h
+            simp only [Eo, A, mem_filter, mem_coe] at hp hp'
+            exact Prod.ext (hp.2.trans hp'.2.symm) h
+      _ = q * (k * t) := by simp [q]
+  have hEi : Ei.card ≤ q * (k * t) := by
+    rw [card_eq_sum_card_fiberwise (f := Prod.snd) (t := Q)
+      (fun p hp => (mem_product.mp (mem_filter.mp (mem_filter.mp hp).1).1).2)]
+    calc _ ≤ ∑ _j ∈ Q, k * t := by
+          apply sum_le_sum
+          intro j _
+          refine le_trans (card_le_card_of_injOn Prod.fst
+            (t := univ.filter fun i => i < j ∧ col (i, j) ∉ inL t col j) ?_ ?_) (in_exc t col j)
+          · intro p hp
+            simp only [Ei, A, mem_filter, mem_coe] at hp
+            obtain ⟨⟨⟨-, hlt⟩, hc⟩, rfl⟩ := hp
+            exact mem_filter.mpr ⟨mem_univ _, hlt, hc⟩
+          · intro p hp p' hp' h
+            simp only [Ei, A, mem_filter, mem_coe] at hp hp'
+            exact Prod.ext h (hp.2.trans hp'.2.symm)
+      _ = q * (k * t) := by simp [q]
+  have hoff : Q.offDiag ⊆ A ∪ A.image Prod.swap := by
+    intro p hp
+    obtain ⟨h1, h2, hne⟩ := mem_offDiag.mp hp
+    rcases lt_or_gt_of_ne hne with h | h
+    · exact mem_union_left _ (mem_filter.mpr ⟨mem_product.mpr ⟨h1, h2⟩, h⟩)
+    · refine mem_union_right _ (mem_image.mpr ⟨p.swap, mem_filter.mpr
+        ⟨mem_product.mpr ⟨h2, h1⟩, h⟩, by simp⟩)
+  have hAc : q * q - q ≤ 2 * A.card := by
+    rw [← offDiag_card]
+    calc _ ≤ (A ∪ A.image Prod.swap).card := card_le_card hoff
+      _ ≤ A.card + (A.image Prod.swap).card := card_union_le _ _
+      _ ≤ A.card + A.card := Nat.add_le_add_left card_image_le _
+      _ = 2 * A.card := by ring
+  have hAE := (card_le_card hA).trans (card_union_le _ _)
+  have key : q * q ≤ q * (4 * k * t + 1) := by
+    have : q * q - q ≤ q * (4 * k * t) := by nlinarith
+    have : q * (4 * k * t + 1) = q * (4 * k * t) + q := by ring
+    omega
+  have := Nat.le_of_mul_le_mul_left key (by omega)
+  omega
+
+open Classical in
+/-- The sparse criterion with the sharper count `2 ^ k (4kt + 1) < n`. -/
+theorem sparse_not_dicolorable2 {n k t E : ℕ} (K : Fin n → Fin n → Fin n → Prop)
+    (hdense : ∀ j (f g : Fin t → Fin n), (∀ a, f a < j) → (∀ c, j < g c) →
+      Function.Injective f → Function.Injective g → E ≤ Fintype.card (Pos (adjAt K j) f g))
+    (hnum : n * (n ^ t * n ^ t * (2 * t + 1) ^ (2 * t)) < 2 ^ E)
+    (hn : 2 ^ k * (4 * k * t + 1) < n) :
+    ¬ Erdos761.Dicolorable (sparseShift n K) k := by
+  intro hdc
+  obtain ⟨o, ho⟩ := exists_good_sparse (adjAt K)
+    (fun j f g => (∀ a, f a < j) ∧ ∀ c, j < g c) E
+    (fun j f g hok hf hg => hdense j f g hok.1 hok.2 hf hg) hnum
+  obtain ⟨c, hc⟩ := hdc _ (sori_isOrientation n K o)
+  rcases Nat.eq_zero_or_pos k with hk | hk
+  · subst hk
+    have h1 : 1 < n := by simpa using hn
+    exact (c ⟨(⟨0, by omega⟩, ⟨1, by omega⟩), by simp [Fin.lt_def]⟩).elim0
+  have hcore := count_core2 _ (no_both_sparse K o ho c hc ⟨0, hk⟩)
+  omega
+
 /-- More colours never hurt. -/
 lemma dicolorable_mono {V : Type*} {G : SimpleGraph V} {j k : ℕ} (hjk : j ≤ k)
     (h : Erdos761.Dicolorable G j) : Erdos761.Dicolorable G k := by

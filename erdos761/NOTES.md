@@ -282,8 +282,8 @@ pseudo-random pieces: Brown–Erdős–Sós flavour. Random (Theorem F) does it;
 
 ## 12. Girth of the H-rule: proved (computer-assisted); prior work for Theorem E
 
-PRIOR WORK (must cite): Aboulker, Havet, Pirot, Schabanel (arXiv 2008.09888, Dichromatic number and
-forced subdivisions) prove χ(G) ≤ 2 δ(G)(1 + log₂ n) via a random orientation in which every acyclic
+PRIOR WORK (must cite): Aboulker, Havet, Pirot, Schabanel (arXiv 2403.02298, Minimum acyclic number and maximum dichromatic number [CORRECTED 2026-12-06; was misattributed to 2008.09888, which is Gishboliner–Steiner–Szabó])
+prove χ(G) ≤ 2 δ(G)(1 + log₂ n) via a random orientation in which every acyclic
 set is (2 log₂ n + 1)-sparse. Theorem E (§7) is the log Δ refinement via LLL; present it as such.
 
 H-rule girth theorem: for any graph H on [n], the sparse shift graph keeping (i,j)~(j,l) iff
@@ -460,3 +460,14 @@ preparation", ref [4]); cites the 1979 Manitoba paper as ref [2].
 NO mention of shift graphs, line digraphs, Kneser graphs, fractional χ, or the large-χ question.
 Novelty unaffected; no paper change needed. Ref [4] appears never to have been published (the problem
 literature cites the 1979 Manitoba paper as the source).
+
+## 21. Expert-style review (Fable 5.2 referee, 2026-12-06) and revision
+Verdict major revision, core correct. Main finding: Step 4 of Theorem B only uses out-heavy sets, so
+2^k types suffice and every class is k(t−1)-charged: χ(D) ≤ 2^k(2k(t−1)+1). Hence
+δ(S^(2)_n) ≥ log₂ n − 2 log₂ log₂ n − O(1) = χ − O(log χ). Checked by hand and in Lean:
+E761Shift.count_core2 and E761Shift.shift_dichromatic_of_lt (2^k(384kL+1) < 2^L ⇒ δ(S_{2^L}) ≥ k+1),
+E761Sparse.count_core2 and sparse_not_dicolorable2. Lift lemma becomes 2^K colours, 2Ks-charged
+(paper only; GenShift.lean keeps 4^K, enough for unboundedness).
+Other fixes: Lemma 2.2/Theorem 5.1 count N Δ^{2t} (matches Lean), AHPS reference, Lean scope stated
+exactly, Rödl/Mohar–Wu logic, Kneser positioning, Soukup 4-cycle remark, Harner–Entringer and
+Harutyunyan–Mohar cited, notation clashes (β, b, ρ), Siegel–Walfisz ineffectivity noted.

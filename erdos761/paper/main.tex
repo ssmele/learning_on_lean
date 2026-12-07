@@ -39,16 +39,19 @@
 \begin{abstract}
 The dichromatic number of a graph is the largest number of colours needed, over all orientations, to
 colour its vertices so that every colour class induces an acyclic subdigraph. Erd\H{o}s and
-Neumann-Lara asked whether graphs of large chromatic number must have large dichromatic number; the
-question is open in general, and by a theorem of Mohar and Wu any counterexample has bounded fractional
-chromatic number. Shift graphs are the classical family with this property. We show that they satisfy
-the conjecture: the shift graph on $r$-tuples of $[n]$ has dichromatic number tending to infinity, and
-for pairs it is at least $\log_3 n-O(\log\log n)$, a constant fraction of its chromatic number
-$\lceil\log_2 n\rceil$. This is a finite counterpart of a theorem of Soukup for infinite cardinals,
-with a different, counting-based proof. The argument survives sparsification: there are explicit
-$C_4$-free and girth-$8$ subgraphs of shift graphs, and subgraphs of every girth, with unbounded
-dichromatic number. The results for complete shift graphs and their $C_4$-free subgraphs are formally
-verified in Lean~4.
+Neumann-Lara asked whether graphs of large chromatic number must have large dichromatic number. The
+question is open in general, and by a theorem of Mohar and Wu a counterexample must have bounded
+fractional chromatic number. Shift graphs are the classical graphs with bounded fractional chromatic
+number and unbounded chromatic number, and their chromatic number is only logarithmic in their maximum
+degree, which puts them out of reach of the known general bounds. We show that they satisfy the
+conjecture, almost tightly: the shift graph on pairs from $[n]$ has dichromatic number at least
+$\log_2 n-2\log_2\log_2n-O(1)$, while its chromatic number is $\lceil\log_2 n\rceil$, and the shift graph
+on $r$-tuples has dichromatic number tending to infinity for every $r$. The key step is a directed
+analogue of the Harner--Entringer bound for line digraphs. This is a finite counterpart of a theorem of
+Soukup for infinite cardinals, with a different, counting-based proof. The argument survives
+sparsification: there are explicit $C_4$-free and girth-$8$ subgraphs of shift graphs, and subgraphs of
+every girth, with unbounded dichromatic number. The unboundedness for every $r$, the bound for pairs,
+and the $C_4$-free examples are formally verified in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -60,7 +63,7 @@ verified in Lean~4.
 All graphs are finite and simple. An \emph{orientation} of a graph $G$ assigns a direction to every
 edge. For a digraph $D$, a \emph{dicolouring} with $k$ colours is a map $c\colon V(D)\to[k]$ such that
 every colour class induces an acyclic subdigraph; the least such $k$ is the \emph{dichromatic number}
-$\dichi(D)$, introduced by Neumann-Lara~\cite{NL82} (and implicitly by Erd\H{o}s). For an undirected
+$\dichi(D)$, introduced by Neumann-Lara~\cite{NL82}. For an undirected
 graph $G$ we write
 \[
   \dichi(G) \;=\; \max\{\dichi(D) : D \text{ an orientation of } G\}.
@@ -83,20 +86,20 @@ following.
   \item Kneser graphs satisfy the conjecture~\cite{MW16}, with $\dichi$ of the order of $\chi$
     \cite{HPS-kneser}.
   \item The list version holds~\cite{HPPS26}.
-  \item Random orientations give $\chi(G)\le 2\dichi(G)(1+\log_2 n)$ for graphs on $n$
+  \item Random orientations give $\chi(G)\le 2\dichi(G)(1+\lfloor\log_2 n\rfloor)$ for graphs on $n$
     vertices~\cite{AHPS}, which is informative only when $\chi(G)\gg\log n$.
 \end{itemize}
 By a theorem of R\"odl~\cite{Rod77}, graphs of large chromatic number contain triangle-free subgraphs
-of large chromatic number, and $\dichi$ is monotone under subgraphs, so the conjecture is equivalent
-to its restriction to triangle-free graphs. A counterexample family must therefore be triangle-free,
-with $\chi\to\infty$ but $\chi_f$ bounded.
+of large chromatic number, and $\dichi$ is monotone under subgraphs. So if the conjecture fails, it
+fails for a family of triangle-free graphs with $\chi\to\infty$ and, by the Mohar--Wu theorem, bounded
+$\chi_f$.
 
-\emph{Shift graphs} are the classical such family. For $r\ge 2$ and $n>r$, the shift graph
+\emph{Shift graphs} are the classical graphs of this kind. For $r\ge 2$ and $n>r$, the shift graph
 $\Sh^{(r)}_n$ has as vertices the increasing $r$-tuples $(x_1,\dots,x_r)$ of elements of
 $[n]=\{1,\dots,n\}$, with $(x_1,\dots,x_r)$ adjacent to $(x_2,\dots,x_{r+1})$. Erd\H{o}s and Hajnal
 introduced them~\cite{EH68} as triangle-free graphs with $\chi(\Sh^{(2)}_n)=\lceil\log_2 n\rceil$, and
-in general $\chi(\Sh^{(r)}_n)\to\infty$ (of order the $(r-1)$-fold iterated logarithm of $n$). Their
-odd girth is $2r+1$. Their fractional chromatic number is bounded:
+in general $\chi(\Sh^{(r)}_n)\to\infty$, of the order of the $(r-1)$-fold iterated logarithm of $n$.
+One checks easily that their odd girth is $2r+1$. Their fractional chromatic number is bounded:
 
 \begin{proposition}\label{prop:chif}
 $\chi_f(\Sh^{(r)}_n)\le 4$ for all $r\ge2$ and $n$.
@@ -109,24 +112,29 @@ so $y\notin I_X$; thus $I_X$ is independent. Every vertex lies in $I_X$ with pro
 uniform distribution on $\{I_X\}$ is a fractional colouring of weight $4$.
 \end{proof}
 
-So shift graphs are exactly the kind of family that the Mohar--Wu theorem cannot handle, and, since
-$\chi(\Sh^{(2)}_n)$ is only logarithmic in the number of vertices, neither can the bound
-of~\cite{AHPS}. Our main result settles them.
+So the Mohar--Wu theorem does not apply to shift graphs, and, since $\chi(\Sh^{(2)}_n)$ is only
+logarithmic in the number of vertices, neither does the bound of~\cite{AHPS}. Shift graphs are not the
+first family with bounded $\chi_f$ and unbounded $\chi$ for which the conjecture is known: Kneser graphs
+such as $KG(3k,k)$ ($\chi=k+2$, $\chi_f=3$) satisfy it~\cite{MW16,HPS-kneser}. What distinguishes shift
+graphs is that their chromatic number is only logarithmic in the maximum degree, in every subgraph; by
+Proposition~\ref{thm:E} below this is exactly the regime in which a counterexample must live. Our main
+result settles them, with a bound that is tight up to lower-order terms.
 
 \begin{theorem}\label{thm:main}
-For every $r\ge 2$, $\dichi(\Sh^{(r)}_n)\to\infty$ as $n\to\infty$. For pairs,
+For every $r\ge 2$, $\dichi(\Sh^{(r)}_n)\ge(1-o(1))\log_2^{(r-1)}n\to\infty$ as $n\to\infty$. For
+pairs,
 \[
-  \dichi(\Sh^{(2)}_n)\;\ge\;\log_3 n - O(\log\log n)
-  \;\ge\;\Bigl(\tfrac{\log 2}{\log 3}-o(1)\Bigr)\chi(\Sh^{(2)}_n).
+  \dichi(\Sh^{(2)}_n)\;\ge\;\log_2 n - 2\log_2\log_2n-O(1)\;=\;\chi(\Sh^{(2)}_n)-O(\log\chi(\Sh^{(2)}_n)).
 \]
 \end{theorem}
 
 \emph{Prior work.} The infinite analogue is due to Soukup~\cite[Theorem~4.5]{Sou17}: shift graphs on
 sufficiently large cardinals admit orientations in which every colouring with $\kappa$ colours has a
-monochromatic directed $4$-cycle; our witnesses are directed $4$-cycles of the same shape. Soukup's
-proof is genuinely infinitary: the orientation is built by a transfinite diagonalisation over all
-colourings and uses elementary submodels, stationary sets and cofinality arguments, none of which has a
-finite counterpart. Our proof is a counting argument. We could not find the finite statement in the
+monochromatic directed $4$-cycle. For complete shift graphs our witnesses are also directed $4$-cycles,
+since an orientation of a complete bipartite graph that contains a directed cycle contains a directed
+$4$-cycle. Soukup's orientation is built by a transfinite diagonalisation over all colourings, using
+elementary submodels, stationary sets and cofinality arguments; our proof uses none of these and is a
+counting argument. We could not find the finite statement in the
 literature.
 
 The proof of Theorem~\ref{thm:main} needs dense complete bipartite pieces only through a union bound,
@@ -137,8 +145,9 @@ For every $r\ge2$ and $k$ there is an explicit $C_4$-free subgraph $G$ of a shif
 $\Sh^{(r)}_n$ with $\dichi(G)>k$. (Being a subgraph of $\Sh^{(r)}_n$, $G$ has $\chi_f(G)\le 4$.)
 \end{theorem}
 
-Theorems~\ref{thm:main} and~\ref{thm:c4} are formally verified in Lean~4 with Mathlib, against the
-definitions of Problem~761 in formal-conjectures (Section~\ref{sec:lean}).
+In Lean~4 with Mathlib, against the definitions of Problem~761 in formal-conjectures, we have verified
+that $\dichi(\Sh^{(r)}_n)\to\infty$ for every $r$, the bound of Theorem~\ref{thm:main} for pairs (for
+$n$ a power of $2$), and Theorem~\ref{thm:c4}; Section~\ref{sec:lean} lists exactly what is formalized.
 
 Section~\ref{sec:girth} places these results in context. Every graph satisfies
 $\dichi(G)\ge\chi(G)/(4\log_2(\Delta+1)+10)$ (Proposition~\ref{thm:E}), so a counterexample must have
@@ -176,9 +185,10 @@ In particular the natural orientation of a shift graph is acyclic, so a differen
 to get $\dichi>1$.
 
 \begin{lemma}\label{lem:randombip}
-Let $D$ be an oriented graph with $N$ vertices and $m$ arcs, and let $t\ge1$ satisfy
+Let $D$ be an oriented graph with $N$ vertices in which every vertex has in-degree and out-degree at
+most $\Delta$, and let $t\ge1$ satisfy
 \begin{equation}\label{eq:t}
-  N\, m^{2t}\,(2t)!\;<\;2^{t^2}.
+  N\, \Delta^{2t}\,(2t)!\;<\;2^{t^2}.
 \end{equation}
 Then there is an orientation $O$ of $L(D)$ such that for every vertex $v$ of $D$ and all
 $S\subseteq\In(v)$, $T\subseteq\Out(v)$ with $|S|=|T|=t$, the subdigraph of $O$ on $S\cup T$ contains
@@ -189,107 +199,102 @@ a directed cycle.
 By Lemma~\ref{lem:bicliques} we may orient each $B_v$ independently; orient every edge uniformly at
 random. For fixed $v,S,T$ the $t^2$ edges between $S$ and $T$ get one of $2^{t^2}$ equally likely
 orientations. Every acyclic orientation is induced by some linear order of the $2t$ vertices, so at most
-$(2t)!$ of them are acyclic. There are at most $N m^{2t}$ triples $(v,S,T)$, and the union bound
-together with~\eqref{eq:t} shows that with positive probability none is acyclic.
+$(2t)!$ of them are acyclic. There are at most $\sum_v\binom{|\In(v)|}{t}\binom{|\Out(v)|}{t}\le
+N\Delta^{2t}$ triples $(v,S,T)$, and the union bound together with~\eqref{eq:t} shows that with positive
+probability none is acyclic.
 \end{proof}
 
-For $\TT_n$ we have $N=n$ and $m<n^2/2$; using $(2t)!\le(2t)^{2t}$ one checks that
-$t=\lceil 6\log_2 n\rceil$ satisfies~\eqref{eq:t} for $n\ge 2^{10}$. In general, for
-$D=\vec\Sh^{(r-1)}_n$ we have $N,m\le n^{r}$, and $t=O(r\log n)$ suffices.
+For $\TT_n$ we have $N=n$ and $\Delta<n$; using $(2t)!\le(2t)^{2t}$ one checks that
+$t=\lceil 6\log_2 n\rceil$ satisfies~\eqref{eq:t} for $n\ge 2^{10}$. For $D=\vec\Sh^{(r-1)}_n$ we have
+$N\le n^{r-1}$ and $\Delta\le n$, and $t=\lceil 2(r+1)\log_2 n\rceil$ suffices for large $n$.
 
 %======================================================================
 \section{Shift graphs on pairs}\label{sec:pairs}
 %======================================================================
 
+For an oriented graph $D$, $\chi(D)$ denotes the chromatic number of its underlying graph. The heart of
+the argument is a charging lemma, which we state in a form that is reused in Section~\ref{sec:tuples}.
+
+\begin{definition}
+Let $D$ be an oriented graph. A vertex colouring $\psi$ of $D$ is \emph{$s$-charged} if every arc of $D$
+whose ends have the same colour can be assigned to one of its ends so that every vertex receives at most
+$s$ arcs.
+\end{definition}
+
+If $\psi$ is $s$-charged with $K$ colours, then for every set $Q$ inside a colour class the arcs of
+$D[Q]$ are assigned to vertices of $Q$, so $D[Q]$ has at most $s|Q|$ arcs and a vertex of degree at most
+$2s$. Each class is therefore $2s$-degenerate, and
+\begin{equation}\label{eq:charged}
+  \chi(D)\;\le\;K(2s+1).
+\end{equation}
+
+\begin{lemma}\label{lem:core}
+Let $D$ be an oriented graph, let $\varphi$ colour the arcs of $D$ with $K$ colours, and let
+$\theta\ge1$. Call a colour $\alpha$ \emph{in-heavy} at $v$ if at least $\theta$ arcs of $\In(v)$ have
+colour $\alpha$, and \emph{out-heavy} if at least $\theta$ arcs of $\Out(v)$ do. If no colour is both
+in-heavy and out-heavy at any vertex, then colouring each vertex $v$ by the set $\Lambda(v)$ of colours
+that are out-heavy at $v$ is a $K(\theta-1)$-charged colouring of $D$ with $2^K$ colours.
+\end{lemma}
+
+\begin{proof}
+Let $uv$ be an arc with $\Lambda(u)=\Lambda(v)=\Lambda$, and let $\alpha=\varphi(uv)$. If
+$\alpha\notin\Lambda$, then $\alpha$ is not out-heavy at $u$; assign the arc to $u$. Otherwise
+$\alpha\in\Lambda=\Lambda(v)$ is out-heavy at $v$, hence not in-heavy at $v$; assign the arc to $v$. A
+vertex $w$ receives at most $\theta-1$ arcs of $\Out(w)$ for each of the $K-|\Lambda(w)|$ colours outside
+$\Lambda(w)$, and at most $\theta-1$ arcs of $\In(w)$ for each of the $|\Lambda(w)|$ colours in
+$\Lambda(w)$, so at most $K(\theta-1)$ arcs in total.
+\end{proof}
+
 \begin{theorem}\label{thm:B}
 Let $D$ be an oriented graph, let $t$ satisfy~\eqref{eq:t}, and let $k\ge1$. If
 \[
-  \chi(D) \;>\; (3^k+2)\bigl(4k(t-1)+1\bigr),
+  \chi(D) \;>\; 2^k\bigl(2k(t-1)+1\bigr),
 \]
 then the orientation $O$ of Lemma~\ref{lem:randombip} has no dicolouring with $k$ colours. In particular
 $\dichi(L(D))\ge k+1$.
 \end{theorem}
 
 \begin{proof}
-Suppose $c\colon E(D)\to[k]$ is a dicolouring of $O$. Say that colour $\alpha$ is \emph{in-large} at
-$v$ if at least $t$ arcs of $\In(v)$ have colour $\alpha$, and \emph{out-large} if at least $t$ arcs of
-$\Out(v)$ do.
-
-\emph{Step 1. No colour is both in-large and out-large at the same vertex.} Otherwise there are
-$S\subseteq\In(v)$ and $T\subseteq\Out(v)$ of size $t$, all of colour $\alpha$, and by
-Lemma~\ref{lem:randombip} they span a monochromatic directed cycle.
-
-\emph{Step 2. Partition.} If $|\In(v)|>k(t-1)$, some colour is in-large at $v$ by pigeonhole; likewise
-for $\Out(v)$. Let $A=\{v:|\In(v)|\le k(t-1)\}$, $B=\{v:|\Out(v)|\le k(t-1)\}\setminus A$, and
-$M=V(D)\setminus(A\cup B)$. For $v\in M$ let $L_{\mathrm{in}}(v)$ and $L_{\mathrm{out}}(v)$ be the
-nonempty sets of in-large and out-large colours; by Step~1 they are disjoint, so the \emph{type}
-$\tau(v)=(L_{\mathrm{in}}(v),L_{\mathrm{out}}(v))$ takes at most $3^k$ values.
-
-\emph{Step 3. Exceptions.} At each vertex $u$, at most $k(t-1)$ arcs of $\Out(u)$ have a colour that is
-not out-large at $u$ (each such colour has at most $t-1$ of them), and similarly for $\In(u)$.
-
-\emph{Step 4. Type classes are degenerate.} Let $P\subseteq M$ be a type class and $Q\subseteq P$.
-Let $uv$ be an arc of $D$ inside $Q$, of colour $\alpha$. If $\alpha$ is not out-large at $u$, charge
-the arc to $u$. Otherwise $\alpha\in L_{\mathrm{out}}(u)=L_{\mathrm{out}}(v)$, so by Step~1 $\alpha$ is
-not in-large at $v$; charge the arc to $v$. By Step~3 each vertex is charged at most $2k(t-1)$ times,
-so $D[Q]$ has at most $2k(t-1)|Q|$ arcs and a vertex of degree at most $4k(t-1)$. Hence
-$\chi(D[P])\le 4k(t-1)+1$.
-
-\emph{Step 5. The sets $A$ and $B$.} Every arc inside $Q\subseteq A$ belongs to $\In(v)$ of its head
-$v$, so $D[Q]$ has at most $k(t-1)|Q|$ arcs and $\chi(D[A])\le 2k(t-1)+1$; the same holds for $B$.
-
-Combining, $\chi(D)\le 3^k(4k(t-1)+1)+2(2k(t-1)+1)\le(3^k+2)(4k(t-1)+1)$, a contradiction.
+Suppose $c\colon E(D)\to[k]$ is a dicolouring of $O$. No colour $\alpha$ is in-heavy and out-heavy
+(with $\theta=t$) at a vertex $v$: otherwise there are $S\subseteq\In(v)$ and $T\subseteq\Out(v)$ of size
+$t$, all of colour $\alpha$, and by Lemma~\ref{lem:randombip} they span a monochromatic directed cycle.
+By Lemma~\ref{lem:core} and~\eqref{eq:charged}, $\chi(D)\le2^k(2k(t-1)+1)$, a contradiction.
 \end{proof}
 
+Theorem~\ref{thm:B} is a directed analogue of the theorem of Harner and Entringer~\cite{HE72} that
+$\chi(L(D))\ge\log_2\chi(D)$ for every digraph $D$: with $t=O(\log N+\log\Delta)$ it gives
+$\dichi(L(D))\ge\log_2\chi(D)-O(\log\log N)$ whenever $\Delta\le N$.
+
 \begin{proof}[Proof of Theorem~\ref{thm:main} for $r=2$]
-Apply Theorem~\ref{thm:B} to $D=\TT_n$, with $\chi(\TT_n)=n$ and $t=\lceil6\log_2n\rceil$: we get
-$\dichi(\Sh^{(2)}_n)\ge k+1$ whenever $n>(3^k+2)(24k\log_2 n+1)$. Taking
-$k=\lfloor\log_3 n-\log_3(C\log^2 n)\rfloor$ for a suitable constant $C$ gives
-$\dichi(\Sh^{(2)}_n)\ge\log_3 n-O(\log\log n)$, while $\chi(\Sh^{(2)}_n)=\lceil\log_2n\rceil$.
+Apply Theorem~\ref{thm:B} to $D=\TT_n$, with $\chi(\TT_n)=n$ and $t=\lceil6\log_2n\rceil$, $n\ge2^{10}$.
+Since $2k(t-1)+1\le12k\log_2n+1$, we get $\dichi(\Sh^{(2)}_n)\ge k+1$ whenever
+$n>2^k(12k\log_2n+1)$. For $k=\lfloor\log_2n-\log_2(13\log_2^2n)\rfloor$ we have $k\le\log_2 n$ and
+$2^k\le n/(13\log_2^2n)$, so this holds, and
+$\dichi(\Sh^{(2)}_n)\ge\log_2n-2\log_2\log_2n-\log_213$. Since $\chi(\Sh^{(2)}_n)=\lceil\log_2n\rceil$,
+this is $\chi-O(\log\chi)$.
 \end{proof}
 
 %======================================================================
 \section{Shift graphs of every order}\label{sec:tuples}
 %======================================================================
 
-The argument of Section~\ref{sec:pairs} produces, from a dicolouring of the top level, a colouring of
-the level below with few monochromatic arcs per vertex. We show that this property descends through
-line digraphs without any further randomness.
+The proof of Theorem~\ref{thm:B} turns a dicolouring of the top level into a charged colouring of the
+level below. This property descends through line digraphs without any further randomness.
 
-\begin{definition}
-Let $D$ be an oriented graph. A vertex colouring $\varphi$ of $D$ with $K$ colours is
-\emph{$s$-charged} if every arc of $D$ whose ends have the same colour can be assigned to one of its
-ends so that every vertex receives at most $s$ arcs.
-\end{definition}
-
-\begin{lemma}[base]\label{lem:base}
-Let $D$ be an oriented graph and $t$ as in~\eqref{eq:t}. If the orientation $O$ of $L(D)$ from
-Lemma~\ref{lem:randombip} has a dicolouring with $k$ colours, then $D$ has a $2k(t-1)$-charged colouring
-with $3^k+2$ colours.
-\end{lemma}
-
-\begin{proof}
-Colour $v\in A$, $v\in B$ and $v\in M$ by $A$, $B$ and its type, respectively (notation of the proof
-of Theorem~\ref{thm:B}). The charging of Steps~4 and~5 shows the colouring is $2k(t-1)$-charged.
-\end{proof}
-
-\begin{lemma}[lift]\label{lem:lift}
+\begin{lemma}[Lifting]\label{lem:lift}
 Let $D$ be an oriented graph. If $\vec L(D)$ has an $s$-charged colouring with $K$ colours, then $D$ has
-a $4Ks$-charged colouring with $3^K+2$ colours.
+a $2Ks$-charged colouring with $2^K$ colours.
 \end{lemma}
 
 \begin{proof}
-Let $\varphi$ be the colouring of the arcs of $D$. For a vertex $v$ and a colour $\alpha$, let
-$A=\In(v)\cap\varphi^{-1}(\alpha)$ and $C=\Out(v)\cap\varphi^{-1}(\alpha)$. All $|A||C|$ pairs
-$(e,f)\in A\times C$ are monochromatic arcs of $\vec L(D)$, and each is assigned to an end in $A\cup C$,
-so $|A||C|\le s(|A|+|C|)$ and therefore $\min(|A|,|C|)\le 2s$. Call $\alpha$ in-large at $v$ if
-$|A|>2s$ and out-large if $|C|>2s$; no colour is both. Now repeat Steps~2--5 of the proof of
-Theorem~\ref{thm:B} with $K$ colours and threshold $2s+1$ in place of $t$: at each vertex at most $2Ks$
-in-arcs and at most $2Ks$ out-arcs have a colour that is not large there, the classes are $A$, $B$ and
-at most $3^K$ types, and each vertex is charged at most $4Ks$ times.
+Let $\varphi$ be the colouring of the arcs of $D$ (the vertices of $\vec L(D)$). For a vertex $v$ and a
+colour $\alpha$, let $I=\In(v)\cap\varphi^{-1}(\alpha)$ and $J=\Out(v)\cap\varphi^{-1}(\alpha)$. All
+$|I||J|$ pairs $(e,f)\in I\times J$ are monochromatic arcs $e\to f$ of $\vec L(D)$, and each is assigned
+to an end in $I\cup J$, so $|I||J|\le s(|I|+|J|)$ and therefore $\min(|I|,|J|)\le 2s$. Hence with
+$\theta=2s+1$ no colour is both in-heavy and out-heavy at $v$, and Lemma~\ref{lem:core} applies.
 \end{proof}
 
-\begin{lemma}[end]\label{lem:end}
+\begin{lemma}[End]\label{lem:end}
 If $\TT_n$ has an $s$-charged colouring with $K$ colours, then $n\le K(2s+1)$.
 \end{lemma}
 
@@ -299,43 +304,46 @@ $q\le 2s+1$.
 \end{proof}
 
 \begin{theorem}\label{thm:D}
-Let $r\ge2$ and $k\ge1$. Put $K_1=3^k+2$, $s_1=2k(t-1)$, $K_{i+1}=3^{K_i}+2$ and $s_{i+1}=4K_is_i$,
-where $t$ satisfies~\eqref{eq:t} for $D=\vec\Sh^{(r-1)}_n$. If $n>K_{r-1}(2s_{r-1}+1)$, then
+Let $r\ge2$ and $k\ge1$, and let $t$ satisfy~\eqref{eq:t} for $D=\vec\Sh^{(r-1)}_n$. Put $K_1=2^k$,
+$s_1=k(t-1)$, $K_{i+1}=2^{K_i}$ and $s_{i+1}=2K_is_i$. If $n>K_{r-1}(2s_{r-1}+1)$, then
 $\dichi(\Sh^{(r)}_n)\ge k+1$.
 \end{theorem}
 
 \begin{proof}
 Orient $\Sh^{(r)}_n=L(\vec\Sh^{(r-1)}_n)$ by Lemma~\ref{lem:randombip} and suppose it has a
-dicolouring with $k$ colours. Lemma~\ref{lem:base} gives an $s_1$-charged colouring of
-$\vec\Sh^{(r-1)}_n$ with $K_1$ colours. Since $\vec\Sh^{(j)}_n=\vec L(\vec\Sh^{(j-1)}_n)$,
-Lemma~\ref{lem:lift} applied $r-2$ times gives an $s_{r-1}$-charged colouring of $\TT_n$ with $K_{r-1}$
-colours, contradicting Lemma~\ref{lem:end}.
+dicolouring with $k$ colours. As in the proof of Theorem~\ref{thm:B}, Lemma~\ref{lem:core} gives an
+$s_1$-charged colouring of $\vec\Sh^{(r-1)}_n$ with $K_1$ colours. Since
+$\vec\Sh^{(j)}_n=\vec L(\vec\Sh^{(j-1)}_n)$, Lemma~\ref{lem:lift} applied $r-2$ times gives an
+$s_{r-1}$-charged colouring of $\TT_n$ with $K_{r-1}$ colours, contradicting Lemma~\ref{lem:end}.
 \end{proof}
 
-Since $t=O(r\log n)$, the hypothesis of Theorem~\ref{thm:D} holds for all large $n$, which proves
-Theorem~\ref{thm:main}. The resulting bound is of order $\log_3^{(r-1)}n$, compared with
-$\chi(\Sh^{(r)}_n)\approx\log_2^{(r-1)}n$.
+Here $\log_2K_{r-1}=K_{r-2}$ (with $K_0=k$), while
+$s_{r-1}=2^{r-2}K_1\cdots K_{r-2}\,k(t-1)$ satisfies $\log_2s_{r-1}=O(rK_{r-3}+\log k+\log\log n)$ for
+$r\ge3$, which is negligible against $K_{r-2}$. Taking logarithms $r-1$ times therefore shows that the
+hypothesis of Theorem~\ref{thm:D} holds for all large $n$ with $k=(1-o(1))\log_2^{(r-1)}n$, where
+$\log^{(j)}$ is the $j$-fold iterated logarithm. This proves
+Theorem~\ref{thm:main}.
 
 %======================================================================
 \section{Sparse and \texorpdfstring{$C_4$}{C4}-free versions}\label{sec:sparse}
 %======================================================================
 
-Theorem~\ref{thm:B} uses the bicliques $B_v$ only in Step~1, and only through Lemma~\ref{lem:randombip}.
-Let $D$ be an oriented graph and, for each $v$, let $E_v\subseteq\In(v)\times\Out(v)$; let
-$G\subseteq L(D)$ be the graph with edge set $\bigcup_vE_v$. Call $G$ \emph{$(t,E)$-dense} if for every
-$v$ and all $S\subseteq\In(v)$, $T\subseteq\Out(v)$ of size $t$, at least $E$ pairs of $S\times T$ lie in
-$E_v$.
+The proof of Theorem~\ref{thm:B} uses the bicliques $B_v$ only through Lemma~\ref{lem:randombip}.
+Let $D$ be an oriented graph and, for each $v$, let $F_v\subseteq\In(v)\times\Out(v)$; let
+$G\subseteq L(D)$ be the graph with edge set $\bigcup_vF_v$. Call $G$ \emph{$(t,\beta)$-dense} if for
+every $v$ and all $S\subseteq\In(v)$, $T\subseteq\Out(v)$ of size $t$, at least $\beta$ pairs of
+$S\times T$ lie in $F_v$.
 
 \begin{theorem}\label{thm:Bprime}
-If $G$ is $(t,E)$-dense with $N\,m^{2t}(2t)!<2^{E}$ and $\chi(D)>(3^k+2)(4k(t-1)+1)$, then
-$\dichi(G)\ge k+1$. The same holds for the top level of the shift tower: if $G\subseteq\Sh^{(r)}_n$
+Let $D$ have $N$ vertices, all of in- and out-degree at most $\Delta$. If $G$ is $(t,\beta)$-dense with
+$N\Delta^{2t}(2t)!<2^{\beta}$ and $\chi(D)>2^k(2k(t-1)+1)$, then $\dichi(G)\ge k+1$. The same holds for the top level of the shift tower: if $G\subseteq\Sh^{(r)}_n$
 is obtained in this way from $D=\vec\Sh^{(r-1)}_n$, the conclusion of Theorem~\ref{thm:D} holds for
 $G$.
 \end{theorem}
 
 \begin{proof}
-In the proof of Lemma~\ref{lem:randombip}, an orientation of the at least $E$ edges of $G$ inside
-$S\times T$ is acyclic with probability at most $(2t)!\,2^{-E}$, so the union bound still works. The rest
+In the proof of Lemma~\ref{lem:randombip}, an orientation of the at least $\beta$ edges of $G$ inside
+$S\times T$ is acyclic with probability at most $(2t)!\,2^{-\beta}$, so the union bound still works. The rest
 of the proofs of Theorems~\ref{thm:B} and~\ref{thm:D} refers only to $D$ and its lower levels, which are
 unchanged.
 \end{proof}
@@ -354,20 +362,19 @@ Every $4$-cycle of a shift graph lies inside a single biclique $B_j$ (a finite c
 $E_j$ is a subgraph of the point--line incidence graph of the affine plane, in which two points lie on
 at most one common line. So $G_p$ has no $4$-cycle. For density, each point lies on $p$ non-vertical
 lines and two points share at most one line, so by Cauchy--Schwarz any $s$ points with $s^2\ge p^3$ lie
-on all but fewer than $s$ of the $p^2$ lines. Splitting the $t=ms$ points of a $t\times t$ grid into
-$m$ blocks of $s$, each block is incident to at least $t-s$ of the grid's lines, so every grid contains at
-least $m(t-s)$ incidences. Choosing $p\in(4^a,2\cdot4^a]$ by Bertrand's postulate, $s=2p\cdot2^a$,
-$m=16a+14$ and $a=60\cdot4^k(4k+1)+5$ makes Theorem~\ref{thm:Bprime} applicable.
+on all but fewer than $s$ of the $p^2$ lines. Splitting the $t=bs$ points of a $t\times t$ grid into
+$b$ blocks of $s$, each block is incident to at least $t-s$ of the grid's lines, so every grid contains at
+least $b(t-s)$ incidences. Choosing $p\in(4^a,2\cdot4^a]$ by Bertrand's postulate, $s=2p\cdot2^a$,
+$b=16a+14$ and $a=60\cdot4^k(4k+1)+5$ makes Theorem~\ref{thm:Bprime} applicable with $D=\TT_{p^2}$
+($N=p^2$, $\Delta<p^2$); the Lean proof checks this arithmetic, with the weaker count
+$N^{2t+1}(2t+1)^{2t}$ in place of $N\Delta^{2t}(2t)!$ and the condition $4^k(4kt+1)<N$.
 \end{proof}
 
 The same rule applied to the top level of $\Sh^{(r)}_n$ (the first coordinate of the lower tuple must lie
 on the line named by the last coordinate of the upper tuple) gives Theorem~\ref{thm:c4} for every $r$;
 both constructions and the full parameter arithmetic are verified in Lean (Section~\ref{sec:lean}).
 
-\begin{remark}
-Numerically, $G_p$ has girth $5$, and the analogous graphs for triples and $4$-tuples have girth~$6$.
 Larger girth is treated in Section~\ref{sec:girth}.
-\end{remark}
 
 %======================================================================
 \section{A degree bound, and large girth}\label{sec:girth}
@@ -379,7 +386,9 @@ $\chi$ large compared with $\log\Delta$ satisfies Question~\ref{q:enl}. It is th
 of the bound $\chi(G)\le2\dichi(G)(1+\log_2n)$ of Aboulker, Havet, Pirot and Schabanel~\cite{AHPS},
 obtained by replacing their union bound with the Local Lemma; we include the short proof since we could
 not find the statement in the literature, though it may well be known. (Erd\H{o}s and Neumann-Lara asked
-for the opposite bound, whether $\Delta(G)\le n$ forces $\dichi(G)=o(n)$~\cite{Erd79}.)
+for the opposite bound, whether $\Delta(G)\le n$ forces $\dichi(G)=o(n)$~\cite{Erd79}; its modern form is
+the conjecture of McDiarmid and Mohar that digraphs without digons and with maximum degree $\Delta$ have
+dichromatic number $O(\Delta/\log\Delta)$, see~\cite{HM12}.)
 
 \begin{lemma}\label{lem:indeg}
 An acyclic orientation of a graph $H$ is determined by its in-degree sequence. Hence $H$ has at most
@@ -419,12 +428,13 @@ The event $E_B$ is mutually independent of all $E_{B'}$ with $B'\cap B=\emptyset
 $b'$ vertices containing a fixed vertex has a spanning tree, which can be encoded by a depth-first closed
 walk of length $2(b'-1)$ in which each step either backtracks or moves to one of at most $\Delta$
 neighbours; so there are at most $(4\Delta)^{b'-1}$ such sets, and at most $b(4\Delta)^{b'-1}$ sets
-$B'\in\mathcal B$ of size $b'$ meet $B$. Put $x_B=(8\Delta)^{-|B|}\le\frac12$. Using $1-x\ge e^{-2x}$,
+$B'\in\mathcal B$ of size $b'$ meet $B$. Put $x_B=(8\Delta)^{-|B|}\le\frac18$. Using $1-x\ge e^{-2x}$,
 \[
   \prod_{B'\cap B\neq\emptyset}(1-x_{B'})\;\ge\;\exp\Bigl(-2b\sum_{b'\ge1}(4\Delta)^{b'-1}(8\Delta)^{-b'}\Bigr)
   \;=\;\exp\bigl(-b/(2\Delta)\bigr)\;\ge\;e^{-b}.
 \]
-So the Local Lemma~\cite{EL75,AS} applies provided
+(the product is over all $B'\in\mathcal B$ meeting $B$, including $B$ itself). We have not tried to
+optimise the constant. So the Local Lemma~\cite{EL75,AS} applies provided
 $(\Delta+1)2^{-(m-1)/2}\le(8e\Delta)^{-1}$, that is, $m-1\ge2\log_2(8e)+2\log_2\Delta+2\log_2(\Delta+1)$,
 which holds since $2\log_2(8e)<8.9$ and $m-1\ge4\log_2(\Delta+1)+9$.
 \end{proof}
@@ -433,7 +443,8 @@ By monotonicity of $\dichi$ under subgraphs, a counterexample to Question~\ref{q
 $\chi(H)=O(\log\Delta(H))$ for every subgraph $H$. Shift graphs sit exactly on this boundary. Random
 graphs of large girth (where $\chi\approx\Delta/\log\Delta$) are far from it, but sparse subgraphs of shift
 graphs are not, and large girth does not help a potential counterexample there. Graphs of arbitrarily
-large girth and dichromatic number were already announced by Erd\H{o}s and Neumann-Lara~\cite{Erd79};
+large girth and dichromatic number were already announced by Erd\H{o}s and Neumann-Lara~\cite{Erd79}
+(see~\cite{HM12} for a proof with control of the maximum degree);
 the point of the next theorem is that such graphs exist with fractional chromatic number at most~$4$,
 inside shift graphs:
 
@@ -441,45 +452,47 @@ inside shift graphs:
 Let $g\ge3$ and $0<\theta<1/(g+1)$. For all large $n$ there is a subgraph $H'\subseteq\Sh^{(2)}_n$ with
 girth greater than $g$, maximum degree at most $2n^\theta$, $\chi_f(H')\le4$, and
 \[
-  \dichi(H')\;\ge\;\theta\log_3n-O(\log\log n).
+  \dichi(H')\;\ge\;\theta\log_2n-O(\log\log n),
 \]
+where the implied constant depends on $g$ and $\theta$.
 \end{theorem}
 
 \begin{proof}
-Let $p=n^{\theta-1}$ and let $H_p$ keep each edge of $\Sh^{(2)}_n$ independently with probability $p$.
-Call a vertex \emph{bad} if it lies on a cycle of length at most $g$ in $H_p$, and let $H'$ be $H_p$
+Let $\rho=n^{\theta-1}$ and let $H_\rho$ keep each edge of $\Sh^{(2)}_n$ independently with probability
+$\rho$.
+Call a vertex \emph{bad} if it lies on a cycle of length at most $g$ in $H_\rho$, and let $H'$ be $H_\rho$
 with all edges at bad vertices removed; then $H'$ has girth greater than $g$. Let
 $t=\lceil Cn^{1-\theta}\log_2n\rceil$ with $C=C(g,\theta)$ large, and recall that the pieces of
 $\Sh^{(2)}_n=L(\TT_n)$ are the bicliques $B_j$ between $\In(j)=\{(i,j)\}$ and $\Out(j)=\{(j,l)\}$.
 
 \emph{(1) Few bad vertices per piece.} Let $Z$ be the number of bad vertices in $\In(j)$ (or in
-$\Out(j)$) and fix $s\ge3/(1-\theta(g+1))$. A set of $s$ bad vertices comes with witness cycles
+$\Out(j)$) and fix an integer $s\ge3/(1-\theta(g+1))$ (note $t/2\ge s$ for large $n$). A set of $s$ bad vertices comes with witness cycles
 $C_1,\dots,C_s$ of length at most $g$; let $F$ be their union. Listing the cycles as vertex sequences,
 each vertex of $F$ that appears for the first time is either a starting vertex in $\In(j)$ or a neighbour of
 the previous vertex, so it has at most $n$ choices, while repeated vertices have $O_{s,g}(1)$ choices.
 Every vertex of $F$ has degree at least $2$ in $F$, so $e(F)\ge v(F)$, and
 \[
-  \mathbb E\binom Zs\;\le\;\sum_{v\le sg}O_{s,g}(1)\,n^{v}p^{v}\;=\;O_{s,g}\bigl(n^{\theta sg}\bigr).
+  \mathbb E\binom Zs\;\le\;\sum_{v\le sg}O_{s,g}(1)\,n^{v}\rho^{v}\;=\;O_{s,g}\bigl(n^{\theta sg}\bigr).
 \]
 By Markov's inequality,
 $\Pr(Z\ge t/2)\le\mathbb E\binom Zs\big/\binom{\lceil t/2\rceil}{s}=O\bigl(n^{-s(1-\theta(g+1))}\bigr)=O(n^{-3})$,
 and a union bound over the $2n$ sides of pieces shows that with high probability every side of every
 piece has fewer than $t/2$ bad vertices.
 
-\emph{(2) Half-size grids are dense in $H_p$.} For a piece $B_j$ and sets $A\subseteq\In(j)$,
-$A'\subseteq\Out(j)$ of size $u=\lceil t/2\rceil$, the number $X$ of $H_p$-edges between them is
-binomial with mean $\mu=pu^2\ge(pt)t/4\ge(C/4)\,t\log_2 n$. By Chernoff's bound
+\emph{(2) Half-size grids are dense in $H_\rho$.} For a piece $B_j$ and sets $A\subseteq\In(j)$,
+$A'\subseteq\Out(j)$ of size $u=\lceil t/2\rceil$, the number $X$ of $H_\rho$-edges between them is
+binomial with mean $\mu=\rho u^2\ge(\rho t)t/4\ge(C/4)\,t\log_2 n$. By Chernoff's bound
 $\Pr(X\le\mu/2)\le e^{-\mu/8}$, and there are at most $n^{2u+1}$ choices of $(j,A,A')$, so for $C$
-large, with high probability every such pair spans at least $\mu/2$ edges of $H_p$.
+large, with high probability every such pair spans at least $\mu/2$ edges of $H_\rho$.
 
 \emph{(3) $H'$ is dense.} Let $S\subseteq\In(j)$ and $T\subseteq\Out(j)$ have size $t$. By (1) each
-contains at least $\lceil t/2\rceil$ good vertices, and edges of $H_p$ between good vertices survive in
+contains at least $\lceil t/2\rceil$ good vertices, and edges of $H_\rho$ between good vertices survive in
 $H'$, so by (2) the pair $(S,T)$ spans at least $(C/8)t\log_2n$ edges of $H'$. For $C$ large this
-exceeds $\log_2\bigl(n\,m^{2t}(2t)!\bigr)\le 7t\log_2 n$, so Theorem~\ref{thm:Bprime} applies with
-$D=\TT_n$, and $\dichi(H')\ge k+1$ whenever $n>(3^k+2)(4k(t-1)+1)$. As $t=O(n^{1-\theta}\log n)$, this
-holds for $k=\theta\log_3n-O(\log\log n)$.
+exceeds $\log_2\bigl(n\,\Delta^{2t}(2t)!\bigr)\le 7t\log_2 n$ (using $\Delta<n$ and $t\le n$), so
+Theorem~\ref{thm:Bprime} applies with $D=\TT_n$, and $\dichi(H')\ge k+1$ whenever
+$n>2^k(2k(t-1)+1)$. As $t=O(n^{1-\theta}\log n)$, this holds for $k=\theta\log_2n-O(\log\log n)$.
 
-Finally, vertex degrees in $H_p$ are binomial with mean at most $n^\theta$, so by Chernoff they are all
+Finally, vertex degrees in $H_\rho$ are binomial with mean at most $n^\theta$, so by Chernoff they are all
 at most $2n^\theta$ with high probability, and $\chi_f(H')\le\chi_f(\Sh^{(2)}_n)\le4$.
 \end{proof}
 
@@ -494,33 +507,38 @@ $\operatorname{girth}(G_H)\ge\min(\operatorname{girth}(H),8)$.
 A cycle of length $L$ in a shift graph uses at most $L+1$ distinct numbers (each step introduces at
 most one), so up to order-isomorphism it is a cycle of $\Sh^{(2)}_{L+1}$. Each of its edges
 $(i,j)\sim(j,l)$ requires the \emph{outer pair} $il$ to be an edge of $H$. An exhaustive enumeration
-shows that for $L=3,\dots,7$, in every cycle of $\Sh^{(2)}_{L+1}$ (there are $0,1,6,20,568$ of them) the
-distinct outer pairs contain a cycle, necessarily of length at most $L$. So a cycle of length $L\le7$ in
+(the script \texttt{cyc\_enum.py} with the computations) lists, for $L=3,\dots,7$, every cycle of
+$\Sh^{(2)}_{L+1}$ as an undirected cycle (there are $0,1,6,20,568$ of them), and checks with a
+union--find structure that the distinct outer pairs, viewed as a simple graph, contain a cycle; this
+cycle has length at most $L$. So a cycle of length $L\le7$ in
 $G_H$ yields a cycle of length at most $L$ in $H$.
 \end{proof}
 
 The bound $8$ is the limit of this rule: of the $4545$ cycles of length $8$ in $\Sh^{(2)}_9$, $84$ have
 outer pairs forming a forest, for instance the cycle
-$(0,1),(1,6),(6,8),(5,6),(0,5),(5,7),(7,8),(1,7)$, whose outer pairs are $06,18,58,07$, each used twice.
+$(1,2),(2,7),(7,9),(6,7),(1,6),(6,8),(8,9),(2,8)$, whose outer pairs are $17,29,69,18$, each used twice.
 
 \begin{corollary}\label{cor:girth8}
 There are explicit graphs $G_H\subseteq\Sh^{(2)}_n$ of girth at least $8$ with
-$\dichi(G_H)\ge\frac12\log_3d-O(\log\log d)\to\infty$, where $d=\Delta(H)$.
+$\dichi(G_H)\ge\frac12\log_2d-O(\log\log d)\to\infty$, where $d=\Delta(H)$.
 \end{corollary}
 
 \begin{proof}
 Let $H$ be $d$-regular on $[n]$ with all nontrivial eigenvalues at most $\lambda$ in absolute value.
 In the piece $B_j$, sets $S\subseteq\In(j)$, $T\subseteq\Out(j)$ of size $t$ correspond to disjoint sets of
 $t$ vertices of $H$, and by the expander mixing lemma~\cite{AC88} they span at least
-$dt^2/n-\lambda t$ edges of $G_H$. This exceeds $7t\log_2 n$ once $t\ge n(\lambda+7\log_2n)/d$, so by
-Theorem~\ref{thm:Bprime}, $\dichi(G_H)\ge k+1$ whenever $3^k\le d/\bigl(10k(\lambda+7\log_2n)\bigr)$ and
-$n$ is large.
+$dt^2/n-\lambda t$ edges of $G_H$. This exceeds $7t\log_2 n$ once $t>n(\lambda+7\log_2n)/d$; take the
+least such $t$, so $t-1\le n(\lambda+7\log_2n)/d$. By Theorem~\ref{thm:Bprime}, $\dichi(G_H)\ge k+1$
+whenever $2^k\le d/\bigl(4k(\lambda+7\log_2n)\bigr)$: then $2^k\cdot2k(t-1)\le n/2$ and $2^k\le d<n/2$, so
+$2^k(2k(t-1)+1)<n$.
 Take for $H$ the Lubotzky--Phillips--Sarnak graph $X^{p,q}$~\cite{LPS88} with primes
 $p,q\equiv1\pmod4$ and $\bigl(\frac pq\bigr)=1$: it is $(p+1)$-regular and non-bipartite on
-$n=q(q^2-1)/2$ vertices, with $\lambda\le2\sqrt p$ and girth at least $2\log_pq$. Choosing
-$p^4\le q\le2^{\sqrt p}$ (possible for all large $p$ by the prime number theorem in arithmetic progressions
-of modulus $4p$, i.e.\ Siegel--Walfisz) gives girth at least $8$ and $\log_2n<3\log_2q\le3\sqrt d$, so
-$\lambda+7\log_2n\le23\sqrt d$ and $k=\frac12\log_3d-O(\log\log d)$ works. Proposition~\ref{prop:hrule}
+$n=q(q^2-1)/2$ vertices, with $\lambda\le2\sqrt p$ and girth at least $2\log_pq$. By quadratic
+reciprocity the conditions on $q$ define a union of residue classes modulo $4p$, so the prime number
+theorem in arithmetic progressions (Siegel--Walfisz) gives such $q$ with $p^4\le q\le2^{\sqrt p}$ for all
+large $p$. This gives girth at least $8$ and $\log_2n<3\log_2q\le3\sqrt d$, so
+$\lambda+7\log_2n\le23\sqrt d$ and $k=\frac12\log_2d-O(\log\log d)$ works. (The threshold for $p$ is
+ineffective; for a given $d$ a suitable pair $(p,q)$ can be found by direct search.) Proposition~\ref{prop:hrule}
 gives the girth of $G_H$.
 \end{proof}
 
@@ -531,24 +549,35 @@ well; Theorem~\ref{thm:F} shows that random rules work.
 \section{Formal verification}\label{sec:lean}
 %======================================================================
 
-The results of Sections~\ref{sec:pairs}--\ref{sec:sparse} are verified in Lean~4 (v4.33.1) with
-Mathlib, importing the definitions of Problem~761 from formal-conjectures~\cite{FC}: $\dichi(G)$ is
-the infimum of $k$ such that every orientation of $G$ admits a colouring with $k$ colours and no
-monochromatic directed cycle. The Lean sources, the computations and this paper are available at
-\url{https://github.com/ssmele/learning_on_lean}, in the directory \texttt{erdos761}.
-The main formal statements are:
+We verified the following in Lean~4 (v4.33.1) with Mathlib, importing the definitions of Problem~761
+from formal-conjectures~\cite{FC}: $\dichi(G)$ is the infimum of $k$ such that every orientation of $G$
+admits a colouring with $k$ colours and no monochromatic directed cycle. The Lean sources, the
+computations and this paper are available at \url{https://github.com/ssmele/learning_on_lean}, in the
+directory \texttt{erdos761}.
 \begin{itemize}[leftmargin=*]
-\item \texttt{E761Shift.shift\_dichromatic}: $\forall k\,\exists n$, $k+1\le\dichi(\Sh^{(2)}_n)$;
-\item \texttt{E761GenShift.tupleShift\_dichromatic}: the same for $r$-tuples, every $r\ge2$;
-\item \texttt{E761Sparse.sparse\_not\_dicolorable} and \texttt{E761SparseGen.sparseGen\_not\_dicolorable}:
-  Theorem~\ref{thm:Bprime};
+\item \texttt{E761Shift.shift\_dichromatic}: $\forall k\,\exists n$, $k+1\le\dichi(\Sh^{(2)}_n)$.
+\item \texttt{E761Shift.shift\_dichromatic\_of\_lt}: if $2^k(384kL+1)<2^L$ then
+  $k+1\le\dichi(\Sh^{(2)}_{2^L})$. This is Theorem~\ref{thm:B} for $D=\TT_{2^L}$ with $t=96L$, and gives
+  $\dichi(\Sh^{(2)}_n)\ge\log_2n-2\log_2\log_2n-O(1)$ for $n$ a power of $2$.
+\item \texttt{E761GenShift.tupleShift\_dichromatic}: $\forall r\ge2\;\forall k\,\exists n$,
+  $k+1\le\dichi(\Sh^{(r)}_n)$.
+\item \texttt{E761Sparse.sparse\_not\_dicolorable2}: Theorem~\ref{thm:Bprime} for $D=\TT_n$, with the
+  count $n^{2t+1}(2t+1)^{2t}$ in place of $N\Delta^{2t}(2t)!$; and
+  \texttt{E761SparseGen.sparseGen\_not\_dicolorable}: its analogue for the shift tower, with $4^k$ types.
 \item \texttt{E761Sparse.affine\_dichromatic} and \texttt{E761SparseGen.affineGen\_dichromatic}:
   Proposition~\ref{prop:affine} and Theorem~\ref{thm:c4}, including the absence of $4$-cycles.
 \end{itemize}
 They depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound}. The formal proofs follow the arguments above with slightly weaker constants: the
-union bound counts acyclic orientations through reachability ranks, giving $(2t+1)^{2t}$ in place of
-$(2t)!$, and types are counted as $4^k$ rather than $3^k$.
+\texttt{Quot.sound}. Not formalized are Theorems~\ref{thm:B} and~\ref{thm:Bprime} for a general oriented
+graph $D$ (the formal statements are for $\TT_n$ and the shift tower), the monotonicity in $n$ used to
+pass from powers of $2$ to all $n$, and the lifting lemma with $2^K$ colours (the formal proof for
+$r$-tuples uses types $(L_{\mathrm{in}},L_{\mathrm{out}})$, that is $4^K$ colours, which suffices for
+unboundedness). The union bounds differ in form from Lemma~\ref{lem:randombip}: for complete shift
+graphs the formal proof splits each $t\times t$ grid into $2\times2$ blocks and forbids the directed
+$4$-cycle pattern in each, while the sparse files count acyclic orientations through reachability
+ranks, giving $(2t+1)^{2t}$ in place of $(2t)!$. The file \texttt{SparseGen.lean} is self-contained (it
+contains its own copies of the definitions in \texttt{GenShift.lean} and \texttt{SparseShift.lean}) and
+is checked on its own.
 
 The results of Section~\ref{sec:girth} are not formalized: Proposition~\ref{thm:E} needs the Local Lemma,
 Theorem~\ref{thm:F} needs Chernoff bounds and factorial moments, and Corollary~\ref{cor:girth8} relies on
@@ -560,8 +589,8 @@ script included with the computations.
 %======================================================================
 
 \begin{enumerate}[leftmargin=*]
-\item What is the correct order of $\dichi(\Sh^{(2)}_n)$ between $\log_3n$ and $\log_2n$? Is
-  $\dichi(\Sh^{(2)}_n)/\chi(\Sh^{(2)}_n)$ bounded away from $1$?
+\item Theorem~\ref{thm:main} gives $\chi(\Sh^{(2)}_n)-\dichi(\Sh^{(2)}_n)=O(\log\log n)$. Is this
+  difference bounded? Is $\dichi(\Sh^{(2)}_n)=\chi(\Sh^{(2)}_n)$ for all $n$?
 \item Generalized Mycielski towers whose numbers of levels grow fast enough have unbounded chromatic
   number~\cite{Sti85} but bounded fractional chromatic number~\cite{Tar01}, so neither the Mohar--Wu theorem nor
   the results here apply to them. Is their dichromatic number unbounded?
@@ -585,9 +614,9 @@ N.~Alon and J.~H.~Spencer,
 \emph{The Probabilistic Method}, 4th ed., Wiley (2016).
 
 \bibitem{AHPS}
-P.~Aboulker, F.~Havet, F.~Pirot and N.~Schabanel,
-\emph{Dichromatic number and forced subdivisions},
-arXiv:2008.09888.
+P.~Aboulker, F.~Havet, F.~Pirot and J.~Schabanel,
+\emph{Minimum acyclic number and maximum dichromatic number of oriented triangle-free graphs of a given
+order}, Electron.\ J.\ Combin.\ 32(4) (2025), P4.27; arXiv:2403.02298, Theorem~2.5.
 
 \bibitem{Erd79}
 P.~Erd\H{o}s,
@@ -617,6 +646,16 @@ in: Theory of Graphs (Proc.\ Colloq., Tihany, 1966), Academic Press (1968), 83--
 Google DeepMind, \emph{formal-conjectures},
 \url{https://github.com/google-deepmind/formal-conjectures}, file
 \texttt{FormalConjectures/ErdosProblems/761.lean}.
+
+\bibitem{HE72}
+C.~C.~Harner and R.~C.~Entringer,
+\emph{Arc colorings of digraphs},
+J.\ Combin.\ Theory Ser.\ B (1972), doi:10.1016/0095-8956(72)90057-3.
+
+\bibitem{HM12}
+A.~Harutyunyan and B.~Mohar,
+\emph{Two results on the digraph chromatic number},
+arXiv:1110.4898.
 
 \bibitem{HPS-kneser}
 A.~Harutyunyan and G.~Puig i Surroca,
@@ -651,7 +690,7 @@ Proc.\ Amer.\ Math.\ Soc.\ 64 (1977), 370--371.
 \bibitem{Sou17}
 D.~T.~Soukup,
 \emph{Orientations of graphs with uncountable chromatic number},
-arXiv:1608.06981.
+arXiv:1608.06981 (v3, 2017; published in J.\ Graph Theory).
 
 \bibitem{Sti85}
 M.~Stiebitz,
