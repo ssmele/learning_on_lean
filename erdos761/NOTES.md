@@ -471,3 +471,11 @@ E761Sparse.count_core2 and sparse_not_dicolorable2. Lift lemma becomes 2^K colou
 Other fixes: Lemma 2.2/Theorem 5.1 count N Δ^{2t} (matches Lean), AHPS reference, Lean scope stated
 exactly, Rödl/Mohar–Wu logic, Kneser positioning, Soukup 4-cycle remark, Harner–Entringer and
 Harutyunyan–Mohar cited, notation clashes (β, b, ρ), Siegel–Walfisz ineffectivity noted.
+Second review (same day): no mathematical errors. Key point, checked against Soukup's text: his
+Theorem 4.5 has no restriction on κ (κ = ω is explicitly in view) and his Theorem 3.10 is compactness
+for dichromatic number, so qualitative unboundedness for every r follows from Soukup. Paper reframed:
+title now "The dichromatic number of shift graphs"; novelty = quantitative near-tight bounds
+(log₂ n − 2log₂log₂ n − O(1) for pairs; log^{(r−1)} n − o(1) for r ≥ 3, written out), elementary proof,
+sparse versions, formalisation. Also fixed: "every subgraph" claim, Section 7 accuracy (4kt+1 constant,
+outer-pair orientation, existential C4 statements), open question 1 (small n differ), refs (HE72 vol,
+Soukup JGT 88 (2018), Bokal et al. 2004).

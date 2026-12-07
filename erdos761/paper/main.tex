@@ -24,7 +24,7 @@
 \newcommand{\Sh}{S}
 \newcommand{\TT}{T\!T}
 
-\title{Shift graphs have unbounded dichromatic number}
+\title{The dichromatic number of shift graphs}
 
 \author{Stone Mele}
 \address{Independent researcher, Salt Lake City, UT, USA}
@@ -37,21 +37,22 @@
 \begin{document}
 
 \begin{abstract}
-The dichromatic number of a graph is the largest number of colours needed, over all orientations, to
-colour its vertices so that every colour class induces an acyclic subdigraph. Erd\H{o}s and
+The dichromatic number of a graph is the maximum, over all its orientations, of the least number of
+colours needed to colour the vertices so that every colour class induces an acyclic subdigraph. Erd\H{o}s and
 Neumann-Lara asked whether graphs of large chromatic number must have large dichromatic number. The
 question is open in general, and by a theorem of Mohar and Wu a counterexample must have bounded
 fractional chromatic number. Shift graphs are the classical graphs with bounded fractional chromatic
 number and unbounded chromatic number, and their chromatic number is only logarithmic in their maximum
-degree, which puts them out of reach of the known general bounds. We show that they satisfy the
-conjecture, almost tightly: the shift graph on pairs from $[n]$ has dichromatic number at least
-$\log_2 n-2\log_2\log_2n-O(1)$, while its chromatic number is $\lceil\log_2 n\rceil$, and the shift graph
-on $r$-tuples has dichromatic number tending to infinity for every $r$. The key step is a directed
-analogue of the Harner--Entringer bound for line digraphs. This is a finite counterpart of a theorem of
-Soukup for infinite cardinals, with a different, counting-based proof. The argument survives
-sparsification: there are explicit $C_4$-free and girth-$8$ subgraphs of shift graphs, and subgraphs of
-every girth, with unbounded dichromatic number. The unboundedness for every $r$, the bound for pairs,
-and the $C_4$-free examples are formally verified in Lean~4.
+degree, which puts them out of reach of the known general bounds. That their dichromatic number is
+unbounded follows from a theorem of Soukup on infinite shift graphs by compactness, without any bound.
+We prove almost tight bounds by an elementary counting argument: the shift graph on pairs from $[n]$
+has dichromatic number at least $\log_2 n-2\log_2\log_2n-O(1)$, while its chromatic number is
+$\lceil\log_2 n\rceil$, and the shift graph on $r$-tuples has dichromatic number at least
+$\log_2^{(r-1)}n-o(1)$ for $r\ge3$. The key step is a directed analogue of the Harner--Entringer bound
+for line digraphs. The argument survives sparsification: there are explicit $C_4$-free and girth-$8$
+subgraphs of shift graphs, and subgraphs of every girth, with unbounded dichromatic number.
+Unboundedness for every $r$, the bound for pairs along powers of two, and the $C_4$-free examples are
+formally verified in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -98,8 +99,8 @@ $\chi_f$.
 $\Sh^{(r)}_n$ has as vertices the increasing $r$-tuples $(x_1,\dots,x_r)$ of elements of
 $[n]=\{1,\dots,n\}$, with $(x_1,\dots,x_r)$ adjacent to $(x_2,\dots,x_{r+1})$. Erd\H{o}s and Hajnal
 introduced them~\cite{EH68} as triangle-free graphs with $\chi(\Sh^{(2)}_n)=\lceil\log_2 n\rceil$, and
-in general $\chi(\Sh^{(r)}_n)\to\infty$, of the order of the $(r-1)$-fold iterated logarithm of $n$.
-One checks easily that their odd girth is $2r+1$. Their fractional chromatic number is bounded:
+in general $\chi(\Sh^{(r)}_n)\to\infty$, of the order of $\log_2^{(r-1)}n$, where $\log^{(j)}$ denotes
+the $j$-fold iterated logarithm. One checks easily that their odd girth is $2r+1$ for $n$ large enough. Their fractional chromatic number is bounded:
 
 \begin{proposition}\label{prop:chif}
 $\chi_f(\Sh^{(r)}_n)\le 4$ for all $r\ge2$ and $n$.
@@ -116,25 +117,29 @@ So the Mohar--Wu theorem does not apply to shift graphs, and, since $\chi(\Sh^{(
 logarithmic in the number of vertices, neither does the bound of~\cite{AHPS}. Shift graphs are not the
 first family with bounded $\chi_f$ and unbounded $\chi$ for which the conjecture is known: Kneser graphs
 such as $KG(3k,k)$ ($\chi=k+2$, $\chi_f=3$) satisfy it~\cite{MW16,HPS-kneser}. What distinguishes shift
-graphs is that their chromatic number is only logarithmic in the maximum degree, in every subgraph; by
-Proposition~\ref{thm:E} below this is exactly the regime in which a counterexample must live. Our main
-result settles them, with a bound that is tight up to lower-order terms.
+graphs is that their chromatic number is only logarithmic in their maximum degree; by
+Proposition~\ref{thm:E} below a counterexample must have this property in every subgraph. Our main
+result gives bounds for shift graphs that are tight up to lower-order terms.
 
 \begin{theorem}\label{thm:main}
-For every $r\ge 2$, $\dichi(\Sh^{(r)}_n)\ge(1-o(1))\log_2^{(r-1)}n\to\infty$ as $n\to\infty$. For
-pairs,
+For pairs,
 \[
-  \dichi(\Sh^{(2)}_n)\;\ge\;\log_2 n - 2\log_2\log_2n-O(1)\;=\;\chi(\Sh^{(2)}_n)-O(\log\chi(\Sh^{(2)}_n)).
+  \dichi(\Sh^{(2)}_n)\;\ge\;\log_2 n - 2\log_2\log_2n-O(1)\;=\;\chi(\Sh^{(2)}_n)-O(\log\chi(\Sh^{(2)}_n)),
 \]
+and for every $r\ge3$, $\dichi(\Sh^{(r)}_n)\ge\log_2^{(r-1)}n-o(1)$ as $n\to\infty$.
 \end{theorem}
 
-\emph{Prior work.} The infinite analogue is due to Soukup~\cite[Theorem~4.5]{Sou17}: shift graphs on
-sufficiently large cardinals admit orientations in which every colouring with $\kappa$ colours has a
-monochromatic directed $4$-cycle. For complete shift graphs our witnesses are also directed $4$-cycles,
+\emph{Prior work.} Soukup~\cite[Theorem~4.5]{Sou17} proved that for every cardinal $\kappa$ and every
+$r\ge2$, the shift graph on $r$-element subsets of a sufficiently large cardinal has an orientation in
+which every colouring with $\kappa$ colours has a monochromatic directed $4$-cycle. Taking
+$\kappa=\omega$ and applying the compactness theorem for dichromatic number (stated
+in~\cite[Theorem~3.10]{Sou17}) yields, for every $k$, a finite subgraph of dichromatic number greater
+than $k$; it lies in a finite shift graph, so $\dichi(\Sh^{(r)}_n)\to\infty$ for every $r$. Soukup does
+not state this finite consequence, and compactness gives no bound on $n$ in terms of $k$. For complete shift graphs our witnesses are also directed $4$-cycles,
 since an orientation of a complete bipartite graph that contains a directed cycle contains a directed
-$4$-cycle. Soukup's orientation is built by a transfinite diagonalisation over all colourings, using
-elementary submodels, stationary sets and cofinality arguments; our proof uses none of these and is a
-counting argument. We could not find the finite statement in the
+$4$-cycle. Soukup's orientation is built by a transfinite construction using elementary submodels and
+cofinality arguments. Our proof is a finite counting argument and gives Theorem~\ref{thm:main}, whose
+bounds are close to the chromatic number; we could not find quantitative bounds of this kind in the
 literature.
 
 The proof of Theorem~\ref{thm:main} needs dense complete bipartite pieces only through a union bound,
@@ -151,8 +156,8 @@ $n$ a power of $2$), and Theorem~\ref{thm:c4}; Section~\ref{sec:lean} lists exac
 
 Section~\ref{sec:girth} places these results in context. Every graph satisfies
 $\dichi(G)\ge\chi(G)/(4\log_2(\Delta+1)+10)$ (Proposition~\ref{thm:E}), so a counterexample must have
-$\chi(H)=O(\log\Delta(H))$ in every subgraph $H$; shift graphs lie exactly on this boundary. Within this
-boundary class, large girth does not help: random subgraphs of shift graphs of any fixed girth still have
+$\chi(H)=O(\log\Delta(H))$ in every subgraph $H$, and shift graphs have $\chi=\Theta(\log\Delta)$. In
+this regime, large girth does not help: random subgraphs of shift graphs of any fixed girth still have
 unbounded dichromatic number (Theorem~\ref{thm:F}), and there are explicit examples of girth $8$
 (Corollary~\ref{cor:girth8}).
 
@@ -263,7 +268,7 @@ By Lemma~\ref{lem:core} and~\eqref{eq:charged}, $\chi(D)\le2^k(2k(t-1)+1)$, a co
 
 Theorem~\ref{thm:B} is a directed analogue of the theorem of Harner and Entringer~\cite{HE72} that
 $\chi(L(D))\ge\log_2\chi(D)$ for every digraph $D$: with $t=O(\log N+\log\Delta)$ it gives
-$\dichi(L(D))\ge\log_2\chi(D)-O(\log\log N)$ whenever $\Delta\le N$.
+$\dichi(L(D))\ge\log_2\chi(D)-2\log_2\log_2N-O(1)$.
 
 \begin{proof}[Proof of Theorem~\ref{thm:main} for $r=2$]
 Apply Theorem~\ref{thm:B} to $D=\TT_n$, with $\chi(\TT_n)=n$ and $t=\lceil6\log_2n\rceil$, $n\ge2^{10}$.
@@ -271,7 +276,7 @@ Since $2k(t-1)+1\le12k\log_2n+1$, we get $\dichi(\Sh^{(2)}_n)\ge k+1$ whenever
 $n>2^k(12k\log_2n+1)$. For $k=\lfloor\log_2n-\log_2(13\log_2^2n)\rfloor$ we have $k\le\log_2 n$ and
 $2^k\le n/(13\log_2^2n)$, so this holds, and
 $\dichi(\Sh^{(2)}_n)\ge\log_2n-2\log_2\log_2n-\log_213$. Since $\chi(\Sh^{(2)}_n)=\lceil\log_2n\rceil$,
-this is $\chi-O(\log\chi)$.
+this is $\chi-O(\log\chi)$. (If this $k$ is less than $1$, the bound is trivial.)
 \end{proof}
 
 %======================================================================
@@ -317,12 +322,23 @@ $\vec\Sh^{(j)}_n=\vec L(\vec\Sh^{(j-1)}_n)$, Lemma~\ref{lem:lift} applied $r-2$ 
 $s_{r-1}$-charged colouring of $\TT_n$ with $K_{r-1}$ colours, contradicting Lemma~\ref{lem:end}.
 \end{proof}
 
-Here $\log_2K_{r-1}=K_{r-2}$ (with $K_0=k$), while
-$s_{r-1}=2^{r-2}K_1\cdots K_{r-2}\,k(t-1)$ satisfies $\log_2s_{r-1}=O(rK_{r-3}+\log k+\log\log n)$ for
-$r\ge3$, which is negligible against $K_{r-2}$. Taking logarithms $r-1$ times therefore shows that the
-hypothesis of Theorem~\ref{thm:D} holds for all large $n$ with $k=(1-o(1))\log_2^{(r-1)}n$, where
-$\log^{(j)}$ is the $j$-fold iterated logarithm. This proves
-Theorem~\ref{thm:main}.
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $r\ge3$]
+Put $K_0=k$, so $K_i=2^{K_{i-1}}$ and $\log_2K_{r-1}=K_{r-2}$, and
+$s_{r-1}=2^{r-2}K_1\cdots K_{r-2}\,k(t-1)$, so
+\[
+  \log_2(2s_{r-1}+1)\;\le\;r+K_0+K_1+\dots+K_{r-3}+\log_2k+\log_2t\;\le\;r+3K_{r-3}+\log_2t,
+\]
+since $K_{i+1}\ge2K_i$ and $\log_2k\le K_0$. With $t=\lceil2(r+1)\log_2n\rceil$, the hypothesis of
+Theorem~\ref{thm:D} holds as soon as $K_{r-2}+3K_{r-3}+\log_2t+r<\log_2n$. Write
+$\ell_j=\log_2^{(j)}n$. If $K_{r-2}\le\ell_1-5\ell_2$, then
+$K_{r-3}=\log_2K_{r-2}\le\ell_2$ and the hypothesis holds for large $n$. Now
+$K_{r-2}\le\ell_1-5\ell_2$ is equivalent to $K_{r-3}\le\log_2(\ell_1-5\ell_2)=\ell_2-\varepsilon_2$ with
+$\varepsilon_2\to0$, and inductively, since $\log_2(x-\varepsilon)=\log_2x-o(1)$ when $x\to\infty$ and
+$\varepsilon\to0$, to $k=K_0\le\ell_{r-1}-\varepsilon_{r-1}$ with $\varepsilon_{r-1}\to0$. Taking
+$k=\lfloor\ell_{r-1}-\varepsilon_{r-1}\rfloor$ gives $\dichi(\Sh^{(r)}_n)\ge k+1>\ell_{r-1}-\varepsilon_{r-1}$.
+For example, for $r=3$ the hypothesis holds whenever $2^k\le\log_2n-5\log_2\log_2n$, giving
+$\dichi(\Sh^{(3)}_n)>\log_2(\log_2n-5\log_2\log_2n)=\log_2\log_2n-o(1)$.
+\end{proof}
 
 %======================================================================
 \section{Sparse and \texorpdfstring{$C_4$}{C4}-free versions}\label{sec:sparse}
@@ -335,10 +351,11 @@ every $v$ and all $S\subseteq\In(v)$, $T\subseteq\Out(v)$ of size $t$, at least 
 $S\times T$ lie in $F_v$.
 
 \begin{theorem}\label{thm:Bprime}
-Let $D$ have $N$ vertices, all of in- and out-degree at most $\Delta$. If $G$ is $(t,\beta)$-dense with
-$N\Delta^{2t}(2t)!<2^{\beta}$ and $\chi(D)>2^k(2k(t-1)+1)$, then $\dichi(G)\ge k+1$. The same holds for the top level of the shift tower: if $G\subseteq\Sh^{(r)}_n$
-is obtained in this way from $D=\vec\Sh^{(r-1)}_n$, the conclusion of Theorem~\ref{thm:D} holds for
-$G$.
+Let $D$ be an oriented graph with $N$ vertices, all of in- and out-degree at most $\Delta$. If $G$ is
+$(t,\beta)$-dense with $N\Delta^{2t}(2t)!<2^{\beta}$ and $\chi(D)>2^k(2k(t-1)+1)$, then
+$\dichi(G)\ge k+1$. Similarly, if $G\subseteq\Sh^{(r)}_n$ is obtained in this way from
+$D=\vec\Sh^{(r-1)}_n$ with $N\Delta^{2t}(2t)!<2^{\beta}$ in place of~\eqref{eq:t}, and
+$n>K_{r-1}(2s_{r-1}+1)$ as in Theorem~\ref{thm:D}, then $\dichi(G)\ge k+1$.
 \end{theorem}
 
 \begin{proof}
@@ -359,7 +376,7 @@ $G_p$ is $C_4$-free, and for every $k$ there is $p$ such that $\dichi(G_p)\ge k+
 
 \begin{proof}[Sketch]
 Every $4$-cycle of a shift graph lies inside a single biclique $B_j$ (a finite case check), and
-$E_j$ is a subgraph of the point--line incidence graph of the affine plane, in which two points lie on
+$F_j$ is a subgraph of the point--line incidence graph of the affine plane, in which two points lie on
 at most one common line. So $G_p$ has no $4$-cycle. For density, each point lies on $p$ non-vertical
 lines and two points share at most one line, so by Cauchy--Schwarz any $s$ points with $s^2\ge p^3$ lie
 on all but fewer than $s$ of the $p^2$ lines. Splitting the $t=bs$ points of a $t\times t$ grid into
@@ -370,8 +387,10 @@ $b=16a+14$ and $a=60\cdot4^k(4k+1)+5$ makes Theorem~\ref{thm:Bprime} applicable 
 $N^{2t+1}(2t+1)^{2t}$ in place of $N\Delta^{2t}(2t)!$ and the condition $4^k(4kt+1)<N$.
 \end{proof}
 
-The same rule applied to the top level of $\Sh^{(r)}_n$ (the first coordinate of the lower tuple must lie
-on the line named by the last coordinate of the upper tuple) gives Theorem~\ref{thm:c4} for every $r$;
+The same rule applied to $\Sh^{(r)}_n$ (the edge $(x_1,\dots,x_r)\sim(x_2,\dots,x_{r+1})$ is kept if and
+only if $P_{x_1}$ lies on the line named by $x_{r+1}$) gives Theorem~\ref{thm:c4} for every $r$: again
+every $4$-cycle lies in a single biclique (the biclique of $(x_2,\dots,x_r)$), where the kept edges form
+an incidence graph;
 both constructions and the full parameter arithmetic are verified in Lean (Section~\ref{sec:lean}).
 
 Larger girth is treated in Section~\ref{sec:girth}.
@@ -426,24 +445,27 @@ $(m-1)b/2$ edges, so by Lemma~\ref{lem:indeg}
 \]
 The event $E_B$ is mutually independent of all $E_{B'}$ with $B'\cap B=\emptyset$. A connected set of
 $b'$ vertices containing a fixed vertex has a spanning tree, which can be encoded by a depth-first closed
-walk of length $2(b'-1)$ in which each step either backtracks or moves to one of at most $\Delta$
-neighbours; so there are at most $(4\Delta)^{b'-1}$ such sets, and at most $b(4\Delta)^{b'-1}$ sets
-$B'\in\mathcal B$ of size $b'$ meet $B$. Put $x_B=(8\Delta)^{-|B|}\le\frac18$. Using $1-x\ge e^{-2x}$,
+walk of length $2(b'-1)$: there are at most $2^{2(b'-1)}$ patterns of forward and backward steps, and at
+most $\Delta$ choices at each of the $b'-1$ forward steps, so there are at most $(4\Delta)^{b'-1}$ such
+sets, and at most $b(4\Delta)^{b'-1}$ sets
+$B'\in\mathcal B$ of size $b'$ meet $B$. Put $x_B=(8\Delta)^{-|B|}\le\frac18$. Using $1-x\ge e^{-2x}$, the product over all $B'\in\mathcal B$
+meeting $B$ (including $B$ itself) satisfies
 \[
   \prod_{B'\cap B\neq\emptyset}(1-x_{B'})\;\ge\;\exp\Bigl(-2b\sum_{b'\ge1}(4\Delta)^{b'-1}(8\Delta)^{-b'}\Bigr)
   \;=\;\exp\bigl(-b/(2\Delta)\bigr)\;\ge\;e^{-b}.
 \]
-(the product is over all $B'\in\mathcal B$ meeting $B$, including $B$ itself). We have not tried to
-optimise the constant. So the Local Lemma~\cite{EL75,AS} applies provided
+So the Local Lemma~\cite{EL75,AS} applies provided
 $(\Delta+1)2^{-(m-1)/2}\le(8e\Delta)^{-1}$, that is, $m-1\ge2\log_2(8e)+2\log_2\Delta+2\log_2(\Delta+1)$,
-which holds since $2\log_2(8e)<8.9$ and $m-1\ge4\log_2(\Delta+1)+9$.
+which holds since $2\log_2(8e)<8.9$ and $m-1\ge4\log_2(\Delta+1)+9$. (We have not tried to optimise
+the constant.)
 \end{proof}
 
 By monotonicity of $\dichi$ under subgraphs, a counterexample to Question~\ref{q:enl} must have
-$\chi(H)=O(\log\Delta(H))$ for every subgraph $H$. Shift graphs sit exactly on this boundary. Random
+$\chi(H)=O(\log\Delta(H))$ for every subgraph $H$, and shift graphs satisfy $\chi=\Theta(\log\Delta)$. Random
 graphs of large girth (where $\chi\approx\Delta/\log\Delta$) are far from it, but sparse subgraphs of shift
 graphs are not, and large girth does not help a potential counterexample there. Graphs of arbitrarily
 large girth and dichromatic number were already announced by Erd\H{o}s and Neumann-Lara~\cite{Erd79}
+and later proved by Bokal et al.~\cite{BFJKM04}
 (see~\cite{HM12} for a proof with control of the maximum degree);
 the point of the next theorem is that such graphs exist with fractional chromatic number at most~$4$,
 inside shift graphs:
@@ -529,7 +551,7 @@ In the piece $B_j$, sets $S\subseteq\In(j)$, $T\subseteq\Out(j)$ of size $t$ cor
 $t$ vertices of $H$, and by the expander mixing lemma~\cite{AC88} they span at least
 $dt^2/n-\lambda t$ edges of $G_H$. This exceeds $7t\log_2 n$ once $t>n(\lambda+7\log_2n)/d$; take the
 least such $t$, so $t-1\le n(\lambda+7\log_2n)/d$. By Theorem~\ref{thm:Bprime}, $\dichi(G_H)\ge k+1$
-whenever $2^k\le d/\bigl(4k(\lambda+7\log_2n)\bigr)$: then $2^k\cdot2k(t-1)\le n/2$ and $2^k\le d<n/2$, so
+whenever $2^k\le d/\bigl(4k(\lambda+7\log_2n)\bigr)$: then $t\le n$, $2^k\cdot2k(t-1)\le n/2$ and $2^k\le d/4<n/2$, so
 $2^k(2k(t-1)+1)<n$.
 Take for $H$ the Lubotzky--Phillips--Sarnak graph $X^{p,q}$~\cite{LPS88} with primes
 $p,q\equiv1\pmod4$ and $\bigl(\frac pq\bigr)=1$: it is $(p+1)$-regular and non-bipartite on
@@ -542,8 +564,9 @@ ineffective; for a given $d$ a suitable pair $(p,q)$ can be found by direct sear
 gives the girth of $G_H$.
 \end{proof}
 
-Beyond girth $8$, an explicit construction would need a rule that depends on the middle element $j$ as
-well; Theorem~\ref{thm:F} shows that random rules work.
+Beyond girth $8$, an explicit construction must avoid the $8$-cycle pattern of
+Proposition~\ref{prop:hrule}, so a rule that does not depend on the middle element $j$ cannot work for
+graphs $H$ containing it; Theorem~\ref{thm:F} shows that random rules work.
 
 %======================================================================
 \section{Formal verification}\label{sec:lean}
@@ -557,22 +580,32 @@ directory \texttt{erdos761}.
 \begin{itemize}[leftmargin=*]
 \item \texttt{E761Shift.shift\_dichromatic}: $\forall k\,\exists n$, $k+1\le\dichi(\Sh^{(2)}_n)$.
 \item \texttt{E761Shift.shift\_dichromatic\_of\_lt}: if $2^k(384kL+1)<2^L$ then
-  $k+1\le\dichi(\Sh^{(2)}_{2^L})$. This is Theorem~\ref{thm:B} for $D=\TT_{2^L}$ with $t=96L$, and gives
-  $\dichi(\Sh^{(2)}_n)\ge\log_2n-2\log_2\log_2n-O(1)$ for $n$ a power of $2$.
+  $k+1\le\dichi(\Sh^{(2)}_{2^L})$ (for $L>0$). This is a version of Theorem~\ref{thm:B} for
+  $D=\TT_{2^L}$ with $t=96L$ and $4kt+1$ in place of $2k(t-1)+1$; the closed form
+  $\log_2n-2\log_2\log_2n-O(1)$ for $n$ a power of $2$ follows by the calculation in
+  Section~\ref{sec:pairs}, which is not formalized.
 \item \texttt{E761GenShift.tupleShift\_dichromatic}: $\forall r\ge2\;\forall k\,\exists n$,
   $k+1\le\dichi(\Sh^{(r)}_n)$.
 \item \texttt{E761Sparse.sparse\_not\_dicolorable2}: Theorem~\ref{thm:Bprime} for $D=\TT_n$, with the
-  count $n^{2t+1}(2t+1)^{2t}$ in place of $N\Delta^{2t}(2t)!$; and
+  count $n^{2t+1}(2t+1)^{2t}$ in place of $N\Delta^{2t}(2t)!$ and $2^k(4kt+1)<n$ in place of
+  $2^k(2k(t-1)+1)<n$ (the affine theorems below use an earlier version with $4^k$); and
   \texttt{E761SparseGen.sparseGen\_not\_dicolorable}: its analogue for the shift tower, with $4^k$ types.
 \item \texttt{E761Sparse.affine\_dichromatic} and \texttt{E761SparseGen.affineGen\_dichromatic}:
-  Proposition~\ref{prop:affine} and Theorem~\ref{thm:c4}, including the absence of $4$-cycles.
+  for every $k$ there are $n$ and a rule $K$ such that the resulting subgraph of $\Sh^{(2)}_n$ (respectively
+  of the top level of the shift tower, on its iterated-line-digraph vertex type) has no $4$-cycle and
+  dichromatic number greater than $k$. The proofs use the affine rule of Proposition~\ref{prop:affine},
+  which therefore is verified, but the statements are existential in the rule.
 \end{itemize}
 They depend only on the standard axioms \texttt{propext}, \texttt{Classical.choice} and
 \texttt{Quot.sound}. Not formalized are Theorems~\ref{thm:B} and~\ref{thm:Bprime} for a general oriented
 graph $D$ (the formal statements are for $\TT_n$ and the shift tower), the monotonicity in $n$ used to
 pass from powers of $2$ to all $n$, and the lifting lemma with $2^K$ colours (the formal proof for
 $r$-tuples uses types $(L_{\mathrm{in}},L_{\mathrm{out}})$, that is $4^K$ colours, which suffices for
-unboundedness). The union bounds differ in form from Lemma~\ref{lem:randombip}: for complete shift
+unboundedness). Also not formalized are Proposition~\ref{prop:chif} and the asymptotic bounds for $r\ge3$. The
+orientation differs from Lemma~\ref{lem:randombip}: in all four files the edge $(u,v)\sim(v,w)$ is
+oriented according to the outer pair $(u,w)$ only, and the union bound runs over pairs of injective
+maps rather than over triples $(v,S,T)$. (So a witness orientation can be chosen to depend on the outer
+pair only.) The union bounds also differ in form: for complete shift
 graphs the formal proof splits each $t\times t$ grid into $2\times2$ blocks and forbids the directed
 $4$-cycle pattern in each, while the sparse files count acyclic orientations through reachability
 ranks, giving $(2t+1)^{2t}$ in place of $(2t)!$. The file \texttt{SparseGen.lean} is self-contained (it
@@ -590,7 +623,9 @@ script included with the computations.
 
 \begin{enumerate}[leftmargin=*]
 \item Theorem~\ref{thm:main} gives $\chi(\Sh^{(2)}_n)-\dichi(\Sh^{(2)}_n)=O(\log\log n)$. Is this
-  difference bounded? Is $\dichi(\Sh^{(2)}_n)=\chi(\Sh^{(2)}_n)$ for all $n$?
+  difference bounded? Is $\dichi(\Sh^{(2)}_n)=\chi(\Sh^{(2)}_n)$ for all sufficiently large $n$? (Small
+  cases differ: $\Sh^{(2)}_4$ is a forest, and by~\cite{AHPS} the triangle-free graphs $\Sh^{(2)}_5$ and
+  $\Sh^{(2)}_6$, with $\chi=3$, have $\dichi\le2$.)
 \item Generalized Mycielski towers whose numbers of levels grow fast enough have unbounded chromatic
   number~\cite{Sti85} but bounded fractional chromatic number~\cite{Tar01}, so neither the Mohar--Wu theorem nor
   the results here apply to them. Is their dichromatic number unbounded?
@@ -637,6 +672,11 @@ P.~Erd\H{o}s and J.~Gimbel,
 \emph{Some problems and results in cochromatic theory},
 in: Quo Vadis, Graph Theory?, Ann.\ Discrete Math.\ 55 (1993), 261--264.
 
+\bibitem{BFJKM04}
+D.~Bokal, G.~Fijav\v{z}, M.~Juvan, P.~M.~Kayll and B.~Mohar,
+\emph{The circular chromatic number of a digraph},
+J.\ Graph Theory 46 (2004), 227--240.
+
 \bibitem{EH68}
 P.~Erd\H{o}s and A.~Hajnal,
 \emph{On chromatic number of infinite graphs},
@@ -650,7 +690,7 @@ Google DeepMind, \emph{formal-conjectures},
 \bibitem{HE72}
 C.~C.~Harner and R.~C.~Entringer,
 \emph{Arc colorings of digraphs},
-J.\ Combin.\ Theory Ser.\ B (1972), doi:10.1016/0095-8956(72)90057-3.
+J.\ Combin.\ Theory Ser.\ B 13 (1972), 219--225.
 
 \bibitem{HM12}
 A.~Harutyunyan and B.~Mohar,
@@ -690,7 +730,7 @@ Proc.\ Amer.\ Math.\ Soc.\ 64 (1977), 370--371.
 \bibitem{Sou17}
 D.~T.~Soukup,
 \emph{Orientations of graphs with uncountable chromatic number},
-arXiv:1608.06981 (v3, 2017; published in J.\ Graph Theory).
+J.\ Graph Theory 88 (2018), 606--630; arXiv:1608.06981.
 
 \bibitem{Sti85}
 M.~Stiebitz,
