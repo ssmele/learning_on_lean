@@ -23,7 +23,6 @@
 \newcommand{\Out}{\mathrm{Out}}
 \newcommand{\Sh}{S}
 \newcommand{\TT}{T\!T}
-\DeclareMathOperator{\Myc}{M}
 
 \title{Shift graphs have unbounded dichromatic number}
 
@@ -147,9 +146,6 @@ $\chi(H)=O(\log\Delta(H))$ in every subgraph $H$; shift graphs lie exactly on th
 boundary class, large girth does not help: random subgraphs of shift graphs of any fixed girth still have
 unbounded dichromatic number (Theorem~\ref{thm:F}), and there are explicit examples of girth $8$
 (Corollary~\ref{cor:girth8}).
-
-Section~\ref{sec:myc} briefly discusses generalized Mycielski graphs, the most natural remaining test
-family~\cite{Tar01}, and explains why shift graphs of fixed order do not settle it.
 
 %======================================================================
 \section{Line digraphs and bicliques}\label{sec:prelim}
@@ -532,73 +528,6 @@ Beyond girth $8$, an explicit construction would need a rule that depends on the
 well; Theorem~\ref{thm:F} shows that random rules work.
 
 %======================================================================
-\section{Remarks on generalized Mycielski graphs}\label{sec:myc}
-%======================================================================
-
-For a graph $G$ and $r\ge1$, the \emph{generalized Mycielskian} $\Myc_r(G)$ has vertices $(v,i)$ for
-$v\in V(G)$, $0\le i\le r-1$, and an apex $z$. Its edges are $(u,0)(v,0)$ and $(u,i)(v,i+1)$ for
-$uv\in E(G)$, and $(v,r-1)z$ for all $v$. The ordinary Mycielskian is $\Myc(G)=\Myc_2(G)$, and
-$\Myc_r(H)\subseteq\Myc_r(G)$ whenever $H\subseteq G$. Towers $T_t=\Myc_{r_t}(T_{t-1})$ over an odd
-cycle have chromatic number growing by one per step~\cite{Sti85}. For ordinary towers $\chi_f\to\infty$
-\cite{LPU95}, so the Mohar--Wu theorem gives $\dichi\to\infty$; by Tardif's formula~\cite{Tar01}, towers
-with $r_t\to\infty$ fast enough have bounded $\chi_f$, and for these Question~\ref{q:enl} is open.
-
-\begin{proposition}\label{prop:mycembed}
-For $n\ge4$, $\Sh^{(2)}_{n+1}\subseteq\Myc(\Sh^{(2)}_n)$. Consequently
-$\Sh^{(2)}_{t+4}\subseteq\Myc^t(C_5)$ and $\dichi(\Myc^t(C_5))\to\infty$.
-\end{proposition}
-
-\begin{proof}
-Write the elements as $1,\dots,n+1$ and map the pairs of $\Sh^{(2)}_{n+1}$ as follows:
-\[
-\begin{array}{ll}
-  (i,j),\ j\le n-1 & \mapsto (i,j)\text{ at level }0,\\
-  (n-1,n+1) & \mapsto (n-1,n)\text{ at level }0,\\
-  (h,n) & \mapsto (h,n)\text{ at level }1,\\
-  (i,n+1),\ i\le n-2 & \mapsto (i,i+1)\text{ at level }1,\\
-  (n,n+1) & \mapsto z.
-\end{array}
-\]
-The map is injective. For an edge $(a,b)\sim(b,c)$: if $c\le n-1$ both ends are at level~$0$; if $c=n$,
-then $(b,n)$ goes to the level-$1$ copy of $(b,n)$, which is adjacent to the level-$0$ copy of
-$(a,b)$; if $c=n+1$ and $b\le n-2$, the level-$1$ copy of $(b,b+1)$ is adjacent to $(a,b)$ at
-level~$0$; if $c=n+1$ and $b=n-1$, both ends are at level~$0$ and $(a,n-1)\sim(n-1,n)$; if $b=n$, then
-$(a,n)$ at level~$1$ is adjacent to $z$. For the base case, $\Sh^{(2)}_4$ minus the isolated vertex
-$(1,4)$ is a path on five vertices, hence a subgraph of $C_5$; the construction above then embeds
-$\Sh^{(2)}_5$ in $\Myc(C_5)$, sending $(1,4)$ to an unused level-$1$ vertex, which only needs to be
-adjacent to $z$. Induction and Theorem~\ref{thm:main} give the rest.
-\end{proof}
-
-Ordinary towers have $\chi_f\to\infty$ anyway, so this adds nothing new for them. For larger $r$,
-computer search finds $\Sh^{(s)}_{n+1}\not\subseteq\Myc_r(\Sh^{(s)}_n)$ whenever $r>s$. The
-following obstruction is behind this.
-
-\begin{proposition}\label{prop:obstruction}
-Let $H$ be a graph in which every vertex lies on an odd closed walk of length less than $2r+1$. Then
-every homomorphism $H\to\Myc_r(G)$ avoids $z$, and composing with $(v,i)\mapsto v$ gives a homomorphism
-$H\to G$.
-\end{proposition}
-
-\begin{proof}
-Give $(v,i)$ the level $i$ and $z$ the level $r$. Every edge changes the level by exactly one, except
-the edges inside level~$0$. An odd closed walk therefore uses a level-$0$ edge, and if it also visits
-$z$ it has length at least $2r+1$. A homomorphism maps the short odd closed walk through each vertex
-of $H$ to an odd closed walk of the same length, so no vertex maps to $z$. Finally,
-$(v,i)\mapsto v$ is a homomorphism $\Myc_r(G)-z\to G$.
-\end{proof}
-
-Numerically, every vertex in a non-bipartite component of $\Sh^{(s)}_n$ lies on a short odd closed walk
-(see the open questions in Section~\ref{sec:open}); if this holds in general, Proposition~\ref{prop:obstruction} implies that shift graphs
-of fixed order have bounded chromatic number inside towers whose $r_t$ grow, so towers with bounded
-$\chi_f$ need a different argument.
-
-We also computed $\dichi$ for small towers with a SAT solver built on CaDiCaL~\cite{CaDiCaL} (code and certificates are in the repository
-of Section~\ref{sec:lean}). Every tower from $C_5$ that we tried has $\dichi=2$ while $\chi\le5$, and $\dichi\ge3$ once
-$\chi=7$, including the towers $\Myc_5\Myc_4\Myc_3\Myc_2(C_5)$ and $\Myc_6\Myc_5\Myc_4\Myc_3(C_5)$
-(686 and 1957 vertices), where uniformly random orientations already need $3$ colours. The case $\chi=6$
-was not resolved.
-
-%======================================================================
 \section{Formal verification}\label{sec:lean}
 %======================================================================
 
@@ -624,18 +553,18 @@ $(2t)!$, and types are counted as $4^k$ rather than $3^k$.
 The results of Section~\ref{sec:girth} are not formalized: Proposition~\ref{thm:E} needs the Local Lemma,
 Theorem~\ref{thm:F} needs Chernoff bounds and factorial moments, and Corollary~\ref{cor:girth8} relies on
 the Lubotzky--Phillips--Sarnak graphs. The enumeration behind Proposition~\ref{prop:hrule} is a short
-script included with the computations. Section~\ref{sec:myc} is likewise not formalized.
+script included with the computations.
 
 %======================================================================
 \section{Open questions}\label{sec:open}
 %======================================================================
 
 \begin{enumerate}[leftmargin=*]
-\item Does $\dichi(T_t)\to\infty$ for generalized Mycielski towers $T_t=\Myc_{r_t}(T_{t-1})$ with
-  bounded fractional chromatic number? Do random orientations suffice?
-\item Is every vertex in a non-bipartite component of $\Sh^{(s)}_n$ on an odd closed walk of length at
-  most $s^2+s+1$? Which $(s,r)$ satisfy $\Sh^{(s)}_{n+1}\subseteq\Myc_r(\Sh^{(s)}_n)$ for all large $n$?
-\item What is the correct order of $\dichi(\Sh^{(2)}_n)$ between $\log_3n$ and $\log_2n$?
+\item What is the correct order of $\dichi(\Sh^{(2)}_n)$ between $\log_3n$ and $\log_2n$? Is
+  $\dichi(\Sh^{(2)}_n)/\chi(\Sh^{(2)}_n)$ bounded away from $1$?
+\item Generalized Mycielski towers whose numbers of levels grow fast enough have unbounded chromatic
+  number~\cite{Sti85} but bounded fractional chromatic number~\cite{Tar01}, so neither the Mohar--Wu theorem nor
+  the results here apply to them. Is their dichromatic number unbounded?
 \end{enumerate}
 
 \subsection*{Acknowledgements}
@@ -659,11 +588,6 @@ N.~Alon and J.~H.~Spencer,
 P.~Aboulker, F.~Havet, F.~Pirot and N.~Schabanel,
 \emph{Dichromatic number and forced subdivisions},
 arXiv:2008.09888.
-
-\bibitem{CaDiCaL}
-A.~Biere, K.~Fazekas, M.~Fleury and M.~Heisinger,
-\emph{CaDiCaL, Kissat, Paracooba, Plingeling and Treengeling entering the SAT Competition 2020},
-Proc.\ SAT Competition 2020.
 
 \bibitem{Erd79}
 P.~Erd\H{o}s,
@@ -703,11 +627,6 @@ Electron.\ J.\ Combin.\ 32(3) (2025), P3.1; arXiv:2309.16565.
 A.~Harutyunyan, L.~Picasarri-Arrieta and G.~Puig i Surroca,
 \emph{On the list version of a conjecture of Erd\H{o}s and Neumann-Lara},
 arXiv:2603.01020 (2026).
-
-\bibitem{LPU95}
-M.~Larsen, J.~Propp and D.~Ullman,
-\emph{The fractional chromatic number of Mycielski's graph},
-J.\ Graph Theory 19 (1995), 411--416.
 
 \bibitem{LPS88}
 A.~Lubotzky, R.~Phillips and P.~Sarnak,

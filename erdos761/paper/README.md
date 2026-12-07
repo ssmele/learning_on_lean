@@ -12,9 +12,10 @@ Before circulating:
 - novelty: closest prior work is Soukup, arXiv 1608.06981, Thm 4.5 (infinite cardinals);
   see ../NOTES.md §15 for the literature check.
 
-Scope: Theorems 1.3, 1.4 and Sections 3–5 are formally verified (see ../*.lean and Section 8).
+Scope: Theorems 1.3, 1.4 and Sections 3–5 are formally verified (see ../*.lean and Section 7).
 Section 6 (degree bound, large girth) is paper only: proofs re-checked line by line on 2026-12-06;
 Proposition 6.4 rests on computations/cyc_enum.py; Corollary 6.5 cites LPS Ramanujan graphs.
-Section 7 (Mycielski graphs) is a short remarks section: two proved propositions, one paragraph of
-computations (see computations/logs), and the odd-walk bound posed as an open question in Section 9.
+Generalized Mycielski material (embedding, odd-walk obstruction, SAT computations) was removed
+from the paper on 2026-12-06 to keep it to shift graphs; it lives in ../NOTES.md §14–17 and
+../computations/ as a starting point for follow-up work.
 Primary sources checked: Erdős 1979 (Manitoba) and Neumann-Lara 1982 (JCTB); see ../NOTES.md §19–20.
